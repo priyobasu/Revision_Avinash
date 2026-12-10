@@ -1,974 +1,866 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Revision Quiz</title>
-    <!-- Pixel Header Font & Handwritten Note Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-blue: #E0F2FE;        /* Soft Sky Blue */
-            --blue-accent: #BAE6FD;    /* Light Blue Card Accent */
-            --blue-dark: #0284C7;      /* Primary Accent Blue */
-            --border-dark: #0F172A;    /* Deep Slate Border */
-            --color-correct: #4ADE80;  /* Response Green */
-            --color-wrong: #F87171;    /* Response Red */
-            --text-main: #0F172A;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Revision - File Handling & Logic</title>
+  <!-- Load Google Fonts & Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fira+Code:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            user-select: none;
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 50%, #facc15 100%);
+      min-height: 100vh;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-        body {
-            background-color: var(--bg-blue);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            overflow-x: hidden;
-            position: relative;
-        }
+    /* Falling Floating Shapes Canvas */
+    #bgCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        /* --- BACKGROUND CANVAS: FLOATING CANDY SPIRALS --- */
-        #spiralCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 820px;
+    }
 
-        /* --- MAIN QUIZ CARD --- */
-        .quiz-card {
-            width: 100%;
-            max-width: 900px;
-            background: #FFFFFF;
-            border: 4px solid var(--border-dark);
-            border-radius: 20px;
-            box-shadow: 8px 8px 0px var(--border-dark);
-            overflow: hidden;
-            position: relative;
-            z-index: 10;
-        }
+    /* Main Card */
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 4px solid #eab308;
+      transition: all 0.3s ease;
+    }
 
-        .hud-topbar {
-            background: var(--blue-accent);
-            border-bottom: 4px solid var(--border-dark);
-            padding: 14px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .badge {
+      background: #fef9c3;
+      color: #854d0e;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 2px solid #eab308;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .hud-badge {
-            background: #FFFFFF;
-            border: 2px solid var(--border-dark);
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-weight: bold;
-            box-shadow: 3px 3px 0px var(--border-dark);
-            font-size: 14px;
-        }
+    .timer-badge {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #ef4444;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
 
-        .game-view {
-            display: none;
-            padding: 26px 30px;
-        }
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border: 2px solid #cbd5e1;
+    }
 
-        .game-view.active {
-            display: block;
-        }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
 
-        /* --- COVER SCREEN --- */
-        .home-layout {
-            text-align: center;
-            padding: 60px 20px;
-        }
+    /* Code Box */
+    .code-box {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: 'Fira Code', monospace;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      border-left: 6px solid #3b82f6;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
+      white-space: pre;
+    }
 
-        .main-heading {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 32px;
-            color: var(--text-main);
-            margin-bottom: 36px;
-            line-height: 1.4;
-            text-shadow: 4px 4px 0px #7DD3FC;
-        }
+    /* Option Item Card */
+    .option-item {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
 
-        .btn-gameplay {
-            background: #38BDF8;
-            color: #0F172A;
-            border: 3px solid var(--border-dark);
-            padding: 14px 42px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 14px;
-            cursor: pointer;
-            box-shadow: 4px 4px 0px var(--border-dark);
-            transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
-        }
+    .option-btn {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: #1e293b;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      outline: none;
+      user-select: none;
+      width: 100%;
+    }
 
-        .btn-gameplay:hover {
-            background: #0284C7;
-            color: #FFFFFF;
-        }
+    .option-btn.code-option {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
 
-        .btn-gameplay:active {
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0px var(--border-dark);
-        }
+    .option-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #eab308;
+      transform: translateY(-2px);
+    }
 
-        /* --- ARENA SUBBAR --- */
-        .arena-subbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            gap: 12px;
-        }
+    .option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+      font-weight: 600;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
 
-        .level-headline {
-            font-weight: bold;
-            font-size: 13px;
-            color: #0369A1;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+    .option-btn.incorrect {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
 
-        .progress-timer-bar {
-            width: 180px;
-            height: 24px;
-            background: #E2E8F0;
-            border: 2px solid var(--border-dark);
-            border-radius: 999px;
-            position: relative;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
+    .option-btn:disabled {
+      cursor: default;
+    }
 
-        .timer-progress-fill {
-            height: 100%;
-            width: 100%;
-            background: #38BDF8;
-            transition: width 0.1s linear;
-        }
+    /* Explanation Box Directly Under Button */
+    .btn-explanation {
+      display: none;
+      padding: 12px 16px;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      animation: fadeIn 0.25s ease-in-out;
+    }
 
-        .timer-text-overlay {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 12px;
-            font-weight: bold;
-            color: var(--text-main);
-        }
+    .btn-explanation.correct-exp {
+      background: #f0fdf4;
+      border: 2.5px solid #22c55e;
+      border-top: none;
+      color: #14532d;
+    }
 
-        /* --- QUESTION PROMPT FRAME --- */
-        .problem-description-card {
-            background-color: #F0F9FF;
-            border: 3px solid var(--border-dark);
-            border-radius: 14px;
-            padding: 18px 20px;
-            margin-bottom: 16px;
-            box-shadow: 4px 4px 0px var(--border-dark);
-        }
+    .btn-explanation.incorrect-exp {
+      background: #fef2f2;
+      border: 2.5px solid #ef4444;
+      border-top: none;
+      color: #7f1d1d;
+    }
 
-        .problem-prompt-text {
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.5;
-        }
+    /* Handwritten Note Styling */
+    .handwritten-note {
+      background: #fffde7;
+      background-image: linear-gradient(#e1f5fe 1px, transparent 1px);
+      background-size: 100% 28px;
+      border: 2px solid #fbc02d;
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin: 24px 0;
+      text-align: left;
+      box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.08), -2px -2px 0px #fff;
+      transform: rotate(-0.8deg);
+      position: relative;
+    }
 
-        .python-syntax-box {
-            background: #0F172A;
-            border: 2px solid var(--border-dark);
-            border-radius: 10px;
-            padding: 14px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 13px;
-            color: #BAE6FD;
-            white-space: pre-wrap;
-            overflow-x: auto;
-            margin-top: 12px;
-            line-height: 1.45;
-        }
+    .handwritten-note::before {
+      content: '📌';
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.8rem;
+    }
 
-        /* --- 2x2 SELECTION GRID --- */
-        .choices-stack-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 16px;
-        }
+    .note-content {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      color: #1e3a8a;
+      line-height: 1.45;
+    }
 
-        .choice-item-btn {
-            background: #FFFFFF;
-            border: 2px solid var(--border-dark);
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-main);
-            cursor: pointer;
-            text-align: left;
-            box-shadow: 3px 3px 0px var(--border-dark);
-            transition: transform 0.05s, box-shadow 0.05s;
-            white-space: pre-wrap;
-            font-family: 'Courier New', Courier, monospace;
-            min-height: 70px;
-            display: flex;
-            align-items: center;
-        }
+    .btn-action {
+      background: linear-gradient(135deg, #eab308, #ca8a04);
+      color: #ffffff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(202, 138, 4, 0.4);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .choice-item-btn:hover {
-            background: #E0F2FE;
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0px var(--border-dark);
-        }
+    .btn-action:hover {
+      transform: scale(1.04);
+      background: linear-gradient(135deg, #ca8a04, #a16207);
+    }
 
-        .choice-item-btn.flash-green { 
-            background-color: var(--color-correct) !important; 
-            font-weight: bold; 
-            color: #064E3B;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        .choice-item-btn.flash-red { 
-            background-color: var(--color-wrong) !important; 
-            font-weight: bold; 
-            color: #7F1D1D;
-        }
-
-        /* --- EXPLANATION DRAWER --- */
-        .explanation-review-box {
-            display: none;
-            background: #F0FDF4;
-            border: 2px solid var(--border-dark);
-            border-radius: 12px;
-            padding: 14px 18px;
-            margin-bottom: 16px;
-            box-shadow: 3px 3px 0px var(--border-dark);
-        }
-
-        .explanation-label-tag {
-            font-weight: bold;
-            color: #166534;
-            margin-bottom: 4px;
-            font-size: 14px;
-        }
-
-        .explanation-body-text {
-            font-size: 13px;
-            line-height: 1.45;
-            color: #1F2937;
-        }
-
-        .footer-action-row {
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        /* --- REPORT CARD & HANDWRITTEN NOTE --- */
-        .score-metrics-card {
-            background: #F0F9FF;
-            border: 3px solid var(--border-dark);
-            border-radius: 14px;
-            padding: 18px;
-            max-width: 580px;
-            margin: 0 auto 20px auto;
-            text-align: left;
-            box-shadow: 4px 4px 0px var(--border-dark);
-        }
-
-        .score-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-weight: bold;
-            font-size: 13px;
-            border-bottom: 2px dashed #93C5FD;
-            padding-bottom: 5px;
-        }
-
-        .handwritten-note-card {
-            background: #FEF9C3;
-            border: 3px solid #854D0E;
-            border-radius: 14px;
-            padding: 20px 24px;
-            max-width: 620px;
-            margin: 0 auto 24px auto;
-            text-align: left;
-            box-shadow: 5px 5px 0px #854D0E;
-            position: relative;
-        }
-
-        .handwritten-title {
-            font-family: 'Caveat', cursive;
-            font-size: 26px;
-            color: #713F12;
-            margin-bottom: 6px;
-            font-weight: 700;
-        }
-
-        .handwritten-body {
-            font-family: 'Caveat', cursive;
-            font-size: 21px;
-            line-height: 1.35;
-            color: #451A03;
-        }
-
-        .handwritten-signature {
-            font-family: 'Caveat', cursive;
-            font-size: 24px;
-            text-align: right;
-            color: #713F12;
-            font-weight: 700;
-            margin-top: 8px;
-        }
-
-        /* --- DETAILED REVIEW TABS --- */
-        .review-section {
-            margin-top: 24px;
-            border-top: 3px solid var(--border-dark);
-            padding-top: 20px;
-            text-align: left;
-        }
-
-        .review-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 16px;
-            justify-content: center;
-        }
-
-        .tab-btn {
-            background: #FFFFFF;
-            border: 2px solid var(--border-dark);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 2px 2px 0px var(--border-dark);
-        }
-
-        .tab-btn.active {
-            background: #0284C7;
-            color: #FFFFFF;
-        }
-
-        .review-item {
-            background: #FFFFFF;
-            border: 2px solid var(--border-dark);
-            border-radius: 10px;
-            padding: 12px 14px;
-            margin-bottom: 10px;
-            font-size: 13px;
-            box-shadow: 2px 2px 0px var(--border-dark);
-        }
-
-        .review-item.correct {
-            border-left: 8px solid var(--color-correct);
-        }
-
-        .review-item.wrong {
-            border-left: 8px solid var(--color-wrong);
-        }
-
-        @media (max-width: 640px) {
-            .choices-stack-grid {
-                grid-template-columns: 1fr;
-            }
-            .main-heading {
-                font-size: 22px;
-            }
-        }
-    </style>
+    @media (max-width: 640px) {
+      .card { padding: 20px; }
+      .note-content { font-size: 1.4rem; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- ANIMATED FLOATING SPIRALS CANVAS -->
-    <canvas id="spiralCanvas"></canvas>
+  <!-- Background Floating Shapes Canvas -->
+  <canvas id="bgCanvas"></canvas>
 
-    <div class="quiz-card">
-        <!-- TOP HUD -->
-        <div class="hud-topbar">
-            <div id="hud-index-tracker" class="hud-badge">Question 1/10</div>
-            <div id="hud-score-tracker" class="hud-badge">⭐ Score: 0</div>
+  <div class="app-container">
+    <div class="card" id="quizCard">
+
+      <!-- Home Landing Page -->
+      <div class="text-center py-8" id="homeScreen">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">Python Revision</h1>
+        <p class="text-base md:text-lg text-slate-600 mb-8 max-w-lg mx-auto">10 Practical Questions on File Handling & Real-Life Logic Tracing</p>
+        <button class="btn-action text-xl px-12 py-4" onclick="startQuiz()">
+          🚀 Start Quiz
+        </button>
+      </div>
+
+      <!-- Quiz Header -->
+      <div class="quiz-header flex justify-between items-center mb-5 flex-wrap gap-3" id="quizHeader" style="display: none;">
+        <span class="badge" id="sectionBadge">Part 1: File Handling</span>
+        <span class="badge" id="qCounter">Q 1 / 10</span>
+        <span class="badge timer-badge" id="timerBadge">⏱️ 45s</span>
+        <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 px-4 py-1.5 rounded-full text-sm font-semibold transition" onclick="showHomeScreen()">🏠 Home</button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar-bg" id="progressBarBg" style="display: none;">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <!-- Question Container -->
+      <div id="questionContainer" style="display: none;">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2" id="qTypeBadge">FILE HANDLING</div>
+        <h2 class="text-lg md:text-xl font-bold text-slate-900 mb-4 leading-snug" id="questionText">Loading question...</h2>
+        <div id="codeContainer"></div>
+        
+        <div class="text-sm font-semibold text-slate-500 mb-3" id="instructionText">Choose the correct option:</div>
+        
+        <!-- Options List -->
+        <div id="optionsGrid"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex justify-end mt-6" id="controlsContainer" style="display: none;">
+        <button class="btn-action text-base px-8 py-3" id="nextBtn" style="display: none;" onclick="handleNextQuestion()">
+          Next Question ➔
+        </button>
+      </div>
+
+      <!-- Consolidated Result Screen -->
+      <div class="text-center py-2" id="resultScreen" style="display: none;">
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-2">🎉 Revision Completed! 🎉</h2>
+        
+        <!-- Consolidated Score Stats Banner -->
+        <div class="grid grid-cols-3 gap-3 my-6 max-w-xl mx-auto">
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+            <div class="text-2xl md:text-3xl font-extrabold text-amber-600" id="statTotal">10</div>
+            <div class="text-xs font-bold uppercase text-amber-800 mt-1">Total Questions</div>
+          </div>
+          <div class="bg-green-50 border-2 border-green-300 rounded-2xl p-4">
+            <div class="text-2xl md:text-3xl font-extrabold text-green-600" id="statCorrect">0</div>
+            <div class="text-xs font-bold uppercase text-green-800 mt-1">Answered Correctly</div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4">
+            <div class="text-2xl md:text-3xl font-extrabold text-rose-600" id="statReview">0</div>
+            <div class="text-xs font-bold uppercase text-rose-800 mt-1">Needs Review</div>
+          </div>
         </div>
 
-        <!-- VIEW 1: HOME COVER -->
-        <div id="view-home" class="game-view active">
-            <div class="home-layout">
-                <h1 class="main-heading">Python revision</h1>
-                <p style="color: #0369A1; font-weight: 600; margin-bottom: 24px;">10 Teen Coding Challenges • Loops, Functions &amp; Conditions</p>
-                <button id="btn-start-quiz" class="btn-gameplay">Start with the revision 🚀</button>
-            </div>
+        <!-- Handwritten Note by Tutor -->
+        <div class="handwritten-note">
+          <div class="note-content" id="handwrittenNoteText"></div>
         </div>
 
-        <!-- VIEW 2: QUIZ ARENA -->
-        <div id="view-arena" class="game-view">
-            <div class="arena-subbar">
-                <div id="arena-level-header" class="level-headline">Part 1: Spot Syntax &amp; Logic Errors</div>
-                <div class="progress-timer-bar">
-                    <div id="arena-timer-fill" class="timer-progress-fill"></div>
-                    <span id="arena-timer-text" class="timer-text-overlay">60s</span>
-                </div>
-            </div>
-
-            <div id="arena-prompt-frame" class="problem-description-card">
-                <p id="arena-question-text" class="problem-prompt-text">Loading question prompt...</p>
-                <div id="arena-syntax-terminal" class="python-syntax-box" style="display: none;"></div>
-            </div>
-
-            <!-- 2x2 SELECTION GRID -->
-            <div id="arena-choices-stack" class="choices-stack-grid"></div>
-
-            <!-- EXPLANATION DRAWER -->
-            <div id="arena-explanation-drawer" class="explanation-review-box">
-                <div class="explanation-label-tag">Explanation 💡</div>
-                <p id="explanation-body-text" class="explanation-body-text">Explanation details...</p>
-            </div>
-
-            <div class="footer-action-row">
-                <button id="btn-next-step" class="btn-gameplay" style="display: none; font-size: 14px; padding: 10px 22px;">Next Question ➡️</button>
-            </div>
+        <!-- Consolidated Question-by-Question Review Page -->
+        <div class="text-left mt-8 bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 md:p-6" id="reviewSummaryContainer">
+          <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+            <h3 class="text-lg md:text-xl font-bold text-slate-800 flex items-center gap-2">📋 Consolidated Answer & Review Sheet</h3>
+            <span class="text-xs font-semibold bg-slate-200 text-slate-700 px-3 py-1 rounded-full">All 10 Questions</span>
+          </div>
+          <div id="reviewList" class="space-y-3"></div>
         </div>
 
-        <!-- VIEW 3: REPORT & REVIEW CARD -->
-        <div id="view-report" class="game-view">
-            <div class="home-layout" style="padding: 10px 0px;">
-                <h2 class="main-heading" style="font-size: 22px; margin-bottom: 18px;">📊 REVISION REPORT CARD</h2>
-
-                <!-- SCORE METRICS -->
-                <div class="score-metrics-card">
-                    <div class="score-row">
-                        <span>Part 1: Syntax &amp; Logic Bug Hunt (Q1-5)</span>
-                        <span id="rep-l1-score" style="color: #0369A1;">0 / 5</span>
-                    </div>
-                    <div class="score-row">
-                        <span>Part 2: Missing &amp; Broken Logic Analysis (Q6-10)</span>
-                        <span id="rep-l2-score" style="color: #0369A1;">0 / 5</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; padding-top: 4px; color: #15803D;">
-                        <span>CORRECT ANSWERS</span>
-                        <span id="rep-correct-count">0</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; padding-top: 4px; color: #DC2626;">
-                        <span>WRONG / MISSED ANSWERS</span>
-                        <span id="rep-wrong-count">0</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 17px; padding-top: 6px; border-top: 2px solid #93C5FD; margin-top: 6px; color: #0F172A;">
-                        <span>TOTAL SCORE</span>
-                        <span id="rep-grand-total">0 / 10</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; padding-top: 4px; color: #0284C7;">
-                        <span>PERCENTAGE</span>
-                        <span id="rep-percentage">0%</span>
-                    </div>
-                </div>
-
-                <!-- HANDWRITTEN NOTE FROM TUTOR PRIYADARSHINI -->
-                <div class="handwritten-note-card">
-                    <div class="handwritten-title">Dear Coder,</div>
-                    <p id="handwritten-note-body" class="handwritten-body">
-                        Awesome job working through all 10 real-world Python challenges! Finding hidden logic bugs and figuring out what's missing in a program are true developer superpowers. Keep coding and building!
-                    </p>
-                    <div class="handwritten-signature">— Tutor Priyadarshini 💛</div>
-                </div>
-
-                <!-- DETAILED QUESTION LOG TABS -->
-                <div class="review-section">
-                    <div class="review-tabs">
-                        <button class="tab-btn active" onclick="filterReviewLogs('all', this)">All (10)</button>
-                        <button class="tab-btn" onclick="filterReviewLogs('correct', this)">Correct ✅</button>
-                        <button class="tab-btn" onclick="filterReviewLogs('wrong', this)">Needs Review ❌</button>
-                    </div>
-                    <div id="review-items-container"></div>
-                </div>
-
-                <div style="margin-top: 20px;">
-                    <button id="btn-restart-quiz" class="btn-gameplay" style="font-size: 15px; padding: 12px 30px;">Restart Revision 🔄</button>
-                </div>
-            </div>
+        <div class="flex justify-center gap-4 flex-wrap mt-8">
+          <button class="btn-action" onclick="startQuiz()">🔄 Retake Revision</button>
+          <button class="btn-action" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);" onclick="showHomeScreen()">🏠 Back to Home</button>
         </div>
+      </div>
+
     </div>
+  </div>
 
-    <script>
-        // 10 CHALLENGING PYTHON REVISION QUESTIONS FOR 14-YEAR-OLD STUDENTS
-        const fullQuizChallengesRepo = [
-            // --- PART 1: Q1 - Q5 (FINDING SYNTACTICAL OR LOGICAL ERRORS IN LOOPS, FUNCTIONS & CONDITIONS) ---
-            {
-                prompt: "Question 1 (Game Rank System): A tournament bot checks a player's XP to assign a rank. Even when a player has 1800 XP, it always prints 'Silver'! What is the logical error?",
-                code: "def get_rank(xp):\n    if xp >= 500:\n        print(\"Silver\")\n    elif xp >= 1500:\n        print(\"Gold\")\n    else:\n        print(\"Bronze\")\n\nget_rank(1800)",
-                choices: [
-                    "xp >= 500 is checked first, so 1800 stops at 'Silver' and never reaches elif",
-                    "elif cannot be used inside a function",
-                    "1800 must be written in quotes as \"1800\"",
-                    "The function is missing a while loop"
-                ],
-                correctIdx: 0,
-                explanation: "Python checks if/elif from top to bottom, so check the highest value (xp >= 1500) first."
-            },
-            {
-                prompt: "Question 2 (Arcade Timer): You wrote a countdown function for a multiplayer match lobby, but when you run it, the loop freezes forever on 5! Why?",
-                code: "def lobby_countdown():\n    seconds = 5\n    while seconds > 0:\n        print(\"Starting in\", seconds)\n        seconds + 1\n\nlobby_countdown()",
-                choices: [
-                    "seconds + 1 does not update seconds, and it adds instead of subtracting",
-                    "while loops cannot use > 0",
-                    "print() cannot combine text and numbers with a comma",
-                    "seconds = 5 must be outside the function"
-                ],
-                correctIdx: 0,
-                explanation: "You must save the updated value and count down using 'seconds -= 1'."
-            },
-            {
-                prompt: "Question 3 (Spotify Playlist Filter): You want a function that prints only songs shorter than 3 minutes, but Python refuses to run with a SyntaxError. Where is the syntax mistake?",
-                code: "def short_songs(lengths):\n    for mins in lengths\n        if mins < 3:\n            print(mins, \"mins\")",
-                choices: [
-                    "The for loop line is missing a colon (:) at the end",
-                    "if mins < 3 should use = instead of <",
-                    "mins cannot be used inside a loop",
-                    "print() needs a semicolon at the end"
-                ],
-                correctIdx: 0,
-                explanation: "Every 'for', 'while', 'if', and 'def' header line in Python must end with a colon (:)."
-            },
-            {
-                prompt: "Question 4 (Exam Pass Checker): A school portal checks if a student passed BOTH Math and Science (passing score is 50). A student got 90 in Math and 30 in Science, yet it says 'Passed'! Why?",
-                code: "def check_pass(math, science):\n    if math >= 50 or science >= 50:\n        return \"Passed\"\n    return \"Retake Needed\"\n\nprint(check_pass(90, 30))",
-                choices: [
-                    "It uses 'or' instead of 'and', so passing just one subject passes both",
-                    "return cannot send back text strings",
-                    "90 and 30 should be inside a list",
-                    "An else keyword is mandatory before return \"Retake Needed\""
-                ],
-                correctIdx: 0,
-                explanation: "Use 'and' instead of 'or' when both conditions must be True at the same time."
-            },
-            {
-                prompt: "Question 5 (Daily Step Streak): You want to count how many days you hit your 10,000-step goal this week, but the function always prints 1 instead of the real total! What is the logical bug?",
-                code: "def count_goal_days(steps_list):\n    for steps in steps_list:\n        streak = 0\n        if steps >= 10000:\n            streak += 1\n    print(streak)",
-                choices: [
-                    "streak = 0 is inside the loop, so it resets back to 0 on every single day",
-                    "streak += 1 should be written as streak =+ 1",
-                    "for loops cannot loop through lists of big numbers",
-                    "if steps >= 10000 needs an else block"
-                ],
-                correctIdx: 0,
-                explanation: "Place 'streak = 0' before the 'for' loop so it doesn't reset back to zero on every iteration."
-            },
+  <script>
+    // --- 10-QUESTION DATASET (5 File Handling + 5 Real-Life Output Tracing) ---
+    const questionsData = [
+      // PART 1: FILE HANDLING IN PYTHON (Q1 - Q5)
+      {
+        id: 1,
+        section: "Part 1: File Handling 📁",
+        type: "FILE OPERATIONS",
+        question: "1. You are saving your daily gaming high scores to a text file named 'scores.txt'. Which is the correct Python syntax to open this file for reading?",
+        isCodeOptions: true,
+        options: [
+          { text: "file = open(\"scores.txt\", \"r\")", isCorrect: true, exp: "Correct! The open() function takes the filename and the mode 'r' (read) to read an existing file." },
+          { text: "file = read(\"scores.txt\")", isCorrect: false, exp: "Incorrect! Python does not have a built-in standalone read() function; you must use open(\"scores.txt\", \"r\")." },
+          { text: "file = open(\"scores.txt\", \"c\")", isCorrect: false, exp: "Incorrect! 'c' is not a valid file mode in Python. Use 'r' for read, 'w' for write, or 'a' for append." },
+          { text: "open.file(\"scores.txt\", \"read\")", isCorrect: false, exp: "Incorrect! open() is a built-in function called directly, not a method on 'open.file'." }
+        ]
+      },
+      {
+        id: 2,
+        section: "Part 1: File Handling 📁",
+        type: "WRITE VS APPEND",
+        question: "2. What is the main difference between opening a file in write mode ('w') versus append mode ('a')?",
+        isCodeOptions: false,
+        options: [
+          { text: "Write ('w') erases all old content in the file before writing, whereas append ('a') keeps old content and adds new data at the end", isCorrect: true, exp: "Correct! 'w' overwrites the entire file from scratch, while 'a' preserves existing lines and adds new ones at the bottom." },
+          { text: "Write ('w') can only save numbers, whereas append ('a') can only save text strings", isCorrect: false, exp: "Incorrect! Both modes write text strings to files; the difference is whether old content is erased or kept." },
+          { text: "Append ('a') deletes the file after closing it, whereas write ('w') saves it permanently", isCorrect: false, exp: "Incorrect! Neither mode deletes the file upon closing; 'a' safely adds to the end of the file." },
+          { text: "Write ('w') only reads files, whereas append ('a') creates new files", isCorrect: false, exp: "Incorrect! Both 'w' and 'a' can create a new file if it doesn't exist yet, and both are used for writing." }
+        ]
+      },
+      {
+        id: 3,
+        section: "Part 1: File Handling 📁",
+        type: "STRING & TEXT ANALYSIS",
+        question: "3. Suppose you read a paragraph from an essay file into a variable named 'essay'. Which string method helps you count how many times a specific word (like \"Python\") appears in that text?",
+        isCodeOptions: true,
+        options: [
+          { text: "essay.count(\"Python\")", isCorrect: true, exp: "Correct! The .count() method searches through the text and returns how many times \"Python\" appears." },
+          { text: "essay.find_all(\"Python\")", isCorrect: false, exp: "Incorrect! Strings in Python do not have a .find_all() method; use .count() instead." },
+          { text: "count(essay, \"Python\")", isCorrect: false, exp: "Incorrect! .count() is a method called directly on the string variable: essay.count(\"Python\")." },
+          { text: "essay.total(\"Python\")", isCorrect: false, exp: "Incorrect! .total() is not a valid Python string method." }
+        ]
+      },
+      {
+        id: 4,
+        section: "Part 1: File Handling 📁",
+        type: "PARSING FILE CONTENT",
+        question: "4. You read the entire content of 'story.txt' into a string variable called 'content'. How can you convert that entire text into a list of individual words?",
+        code: `file = open("story.txt", "r")\ncontent = file.read()`,
+        isCodeOptions: true,
+        options: [
+          { text: "words = content.split()", isCorrect: true, exp: "Correct! Calling .split() breaks the string at spaces and newlines, returning a clean list of individual words!" },
+          { text: "words = list(content)", isCorrect: false, exp: "Incorrect! list(content) splits the text into individual letters/characters (['H', 'e', 'l', 'l', 'o']), not whole words!" },
+          { text: "words = content.slice()", isCorrect: false, exp: "Incorrect! Python strings do not have a .slice() method; .split() is used to separate words." },
+          { text: "words = content.break()", isCorrect: false, exp: "Incorrect! 'break' is a loop keyword, not a string method." }
+        ]
+      },
+      {
+        id: 5,
+        section: "Part 1: File Handling 📁",
+        type: "CONCEPTUAL UNDERSTANDING",
+        question: "5. Why do programmers store game progress or user notes in a file instead of just keeping them inside a variable?",
+        isCodeOptions: false,
+        options: [
+          { text: "Variables lose their data as soon as the program closes, while files save data permanently on your storage drive", isCorrect: true, exp: "Correct! Variables live in temporary memory (RAM) and vanish when the program stops, whereas files persist on disk!" },
+          { text: "Variables can only hold numbers up to 100, while files can hold larger numbers", isCorrect: false, exp: "Incorrect! Variables can hold huge numbers and massive text, they just get wiped when the program ends." },
+          { text: "Files run 100 times faster than variables inside loops", isCorrect: false, exp: "Incorrect! Variables in memory are actually much faster to access than files on disk, which is why we use both." },
+          { text: "Variables cannot store text strings with spaces", isCorrect: false, exp: "Incorrect! Variables easily store full sentences with spaces." }
+        ]
+      },
 
-            // --- PART 2: Q6 - Q10 (DETERMINE MISSING LOGIC & SPOT THE ERROR IN EXISTING CODE) ---
-            {
-                prompt: "Question 6 (Group Pizza Split): Friends are splitting a bill, and anyone with a VIP coupon gets $5 off the total before dividing. Find the ERROR in the existing code and the MISSING line!",
-                code: "def split_bill(total, friends, has_coupon):\n    if has_coupon == True:\n        total - 5\n    # MISSING\n    return each_share",
-                choices: [
-                    "Error: 'total - 5' doesn't update total (needs total -= 5); Missing: each_share = total / friends",
-                    "Error: has_coupon cannot be True; Missing: print(total)",
-                    "Error: return should be inside the if block; Missing: total = 0",
-                    "Error: friends cannot be a parameter; Missing: for loop"
-                ],
-                correctIdx: 0,
-                explanation: "Use 'total -= 5' to save the discount and define 'each_share = total / friends' before returning it."
-            },
-            {
-                prompt: "Question 7 (Roblox Robux Saver): You want to calculate how many weeks it takes to save 800 Robux if you save 'weekly' each week. Find the ERROR in the existing code and the MISSING line!",
-                code: "def weeks_to_save(weekly):\n    saved = 0\n    weeks = 0\n    while saved >= 800:\n        saved += weekly\n        # MISSING\n    return weeks",
-                choices: [
-                    "Error: condition should be 'saved < 800' (not >=); Missing: weeks += 1 inside the loop",
-                    "Error: saved = 0 should be 800; Missing: break after saved += weekly",
-                    "Error: return weeks should be inside the while loop; Missing: print(saved)",
-                    "Error: while cannot compare variables; Missing: weekly = 0"
-                ],
-                correctIdx: 0,
-                explanation: "Loop while 'saved < 800' and increment 'weeks += 1' inside the loop to count each week."
-            },
-            {
-                prompt: "Question 8 (Discord Spam Filter): A bot checks a list of chat messages and stops checking as soon as it sees 'spam', returning True. Find the ERROR in the existing code and the MISSING line!",
-                code: "def has_spam(messages):\n    for msg in messages:\n        if msg = \"spam\":\n            return True\n    # MISSING",
-                choices: [
-                    "Error: 'msg = \"spam\"' uses = instead of ==; Missing: 'return False' after the loop finishes",
-                    "Error: return True stops the loop too early; Missing: break inside the if",
-                    "Error: messages cannot hold text; Missing: else: return False inside the loop",
-                    "Error: for loop needs range(); Missing: print(msg)"
-                ],
-                correctIdx: 0,
-                explanation: "Use '==' to compare strings and add 'return False' after the loop when no spam is found."
-            },
-            {
-                prompt: "Question 9 (Mobile Data Saver): You have a 5 GB data cap. This function adds up daily app usage and stops once total usage would exceed 5 GB. Find the ERROR and the MISSING line!",
-                code: "def safe_usage(daily_list):\n    used = 0\n    for gb in daily_list:\n        if used + gb > 5:\n            # MISSING\n        used = gb\n    return used",
-                choices: [
-                    "Error: 'used = gb' overwrites instead of adding (needs used += gb); Missing: 'break' inside the if",
-                    "Error: used = 0 should be 5; Missing: 'continue' inside the if",
-                    "Error: > 5 should be < 5; Missing: 'return gb' inside the if",
-                    "Error: daily_list cannot have decimals; Missing: used = 0 inside the loop"
-                ],
-                correctIdx: 0,
-                explanation: "Use 'break' to exit the loop at the 5 GB limit and 'used += gb' to add each day's usage."
-            },
-            {
-                prompt: "Question 10 (Highest Boss Score): This function should find and return the HIGHEST score from a player's match history. Find the ERROR in the existing code and the MISSING line!",
-                code: "def top_score(scores):\n    best = 0\n    for s in scores:\n        if s < best:\n            # MISSING\n    return best",
-                choices: [
-                    "Error: 's < best' finds smaller numbers instead of 's > best'; Missing: 'best = s' inside the if",
-                    "Error: best = 0 should be 1000; Missing: 'best += s' inside the if",
-                    "Error: return best should be indented inside the loop; Missing: else: break",
-                    "Error: for s in scores needs a colon after scores[0]; Missing: print(s)"
-                ],
-                correctIdx: 0,
-                explanation: "Check if 's > best' and update 'best = s' whenever a higher score is found."
-            }
-        ];
+      // PART 2: PREDICTING OUTPUT IN REAL-LIFE SCENARIOS (Q6 - Q10)
+      {
+        id: 6,
+        section: "Part 2: Real-Life Output Tracing 🔮",
+        type: "SCENARIO: ONLINE SHOPPING CART",
+        question: "6. An online store gives free delivery if your total order is $50 or more; otherwise it adds a $5 delivery fee. What will be printed for this customer's order?",
+        code: `order_total = 45\nif order_total >= 50:\n    final_bill = order_total\nelse:\n    final_bill = order_total + 5\n\nprint(final_bill)`,
+        isCodeOptions: false,
+        options: [
+          { text: "50", isCorrect: true, exp: "Correct! Since 45 is less than 50, the 'else' block runs and adds $5 delivery: 45 + 5 = 50." },
+          { text: "45", isCorrect: false, exp: "Incorrect! 45 is not >= 50, so the customer does not get free delivery." },
+          { text: "5", isCorrect: false, exp: "Incorrect! 5 is just the delivery fee, which gets added to order_total (45)." },
+          { text: "55", isCorrect: false, exp: "Incorrect! The fee added is 5, not 10 (45 + 5 = 50)." }
+        ]
+      },
+      {
+        id: 7,
+        section: "Part 2: Real-Life Output Tracing 🔮",
+        type: "SCENARIO: BATTERY SAVER MODE",
+        question: "7. A smartphone checks battery percentage using a function to warn the user. What gets printed on screen when battery is 15%?",
+        code: `def check_battery(percent):\n    if percent <= 20:\n        return "Low Battery: Turn on Power Saver"\n    return "Battery Healthy"\n\nstatus = check_battery(15)\nprint(status)`,
+        isCodeOptions: false,
+        options: [
+          { text: "Low Battery: Turn on Power Saver", isCorrect: true, exp: "Correct! Because 15 <= 20 is True, the function immediately returns \"Low Battery: Turn on Power Saver\"." },
+          { text: "Battery Healthy", isCorrect: false, exp: "Incorrect! 15 is less than or equal to 20, so the first 'if' condition triggers and exits the function early." },
+          { text: "Low Battery: Turn on Power Saver\nBattery Healthy", isCorrect: false, exp: "Incorrect! Once a function hits a 'return' statement, it immediately exits and never runs lines below it." },
+          { text: "15", isCorrect: false, exp: "Incorrect! The function returns a status message string, not the number 15." }
+        ]
+      },
+      {
+        id: 8,
+        section: "Part 2: Real-Life Output Tracing 🔮",
+        type: "SCENARIO: DAILY STEP TRACKER",
+        question: "8. A fitness smartwatch logs your steps over 4 days in a list and counts how many days you hit your 5,000-step goal. What is the output?",
+        code: `daily_steps = [4200, 6100, 5000, 3800]\ngoal_days = 0\n\nfor steps in daily_steps:\n    if steps >= 5000:\n        goal_days += 1\n\nprint(goal_days)`,
+        isCodeOptions: false,
+        options: [
+          { text: "2", isCorrect: true, exp: "Correct! Two days met the >= 5000 goal (6100 and 5000), so goal_days increases twice to 2!" },
+          { text: "1", isCorrect: false, exp: "Incorrect! Notice '>= 5000' includes 5000 as well as 6100, making 2 days total." },
+          { text: "4", isCorrect: false, exp: "Incorrect! Only days with 5000 or more steps increase goal_days (4200 and 3800 are skipped)." },
+          { text: "11100", isCorrect: false, exp: "Incorrect! goal_days counts the number of days (+1), not the sum of the steps." }
+        ]
+      },
+      {
+        id: 9,
+        section: "Part 2: Real-Life Output Tracing 🔮",
+        type: "SCENARIO: MOVIE TICKET DISCOUNT",
+        question: "9. A cinema ticket function applies a student discount of $4 off the regular price. Look carefully at how the function is called—what gets printed?",
+        code: `def apply_discount(ticket_price):\n    return ticket_price - 4\n\nprice = 15\napply_discount(price)\nprint(price)`,
+        isCodeOptions: false,
+        options: [
+          { text: "15", isCorrect: true, exp: "Correct! apply_discount(price) returns 11, but it wasn't saved back into 'price' (e.g., price = apply_discount(price)), so 'price' stays 15!" },
+          { text: "11", isCorrect: false, exp: "Incorrect! The function calculated 11, but because the return value wasn't stored in a variable, it was lost!" },
+          { text: "4", isCorrect: false, exp: "Incorrect! 4 is the discount amount subtracted inside the function." },
+          { text: "None", isCorrect: false, exp: "Incorrect! 'price' was set to 15 before the function call and was never overwritten." }
+        ]
+      },
+      {
+        id: 10,
+        section: "Part 2: Real-Life Output Tracing 🔮",
+        type: "SCENARIO: CAFETERIA LUNCH BUDGET",
+        question: "10. You have $20 on your school lunch card and buy items priced at $6, $5, and $4. How much balance is printed at the end of this loop?",
+        code: `balance = 20\nlunch_items = [6, 5, 4]\n\nfor item_cost in lunch_items:\n    balance = balance - item_cost\n\nprint(balance)`,
+        isCodeOptions: false,
+        options: [
+          { text: "5", isCorrect: true, exp: "Correct! Starting at 20: 20 - 6 = 14; then 14 - 5 = 9; then 9 - 4 = 5 remaining!" },
+          { text: "15", isCorrect: false, exp: "Incorrect! 15 is the total spent (6 + 5 + 4), whereas balance prints what is left over (20 - 15 = 5)." },
+          { text: "20", isCorrect: false, exp: "Incorrect! balance decreases on every turn of the loop." },
+          { text: "16", isCorrect: false, exp: "Incorrect! All three items ($6, $5, and $4) are subtracted, leaving $5." }
+        ]
+      }
+    ];
 
-        let activeIndex = 0;
-        let runningScore = 0;
-        let l1Points = 0; 
-        let l2Points = 0; 
+    // --- STATE VARIABLES ---
+    let currentQIndex = 0;
+    let score = 0;
+    let timerSeconds = 45;
+    let timerInterval = null;
+    let answeredCurrent = false;
+    let currentOptions = [];
+    let userHistory = [];
 
-        let clockIntervalRef = null;
-        let secondsRemaining = 60;
-        let phaseLocked = false;
-        let userResponsesLog = [];
+    // --- BACKGROUND FLOATING SHAPES ANIMATION ---
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let shapesList = [];
 
-        // DOM elements
-        const viewHome = document.getElementById("view-home");
-        const viewArena = document.getElementById("view-arena");
-        const viewReport = document.getElementById("view-report");
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
-        const hudIndexTracker = document.getElementById("hud-index-tracker");
-        const hudScoreTracker = document.getElementById("hud-score-tracker");
-        const arenaTimerFill = document.getElementById("arena-timer-fill");
-        const arenaTimerText = document.getElementById("arena-timer-text");
+    const colors = ['#f43f5e', '#3b82f6', '#10b981', '#a855f7', '#f97316', '#06b6d4'];
+
+    class FloatingElement {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * canvas.height;
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = -40;
+        this.size = Math.random() * 16 + 14;
+        this.speedY = Math.random() * 1.2 + 0.6;
+        this.speedRot = (Math.random() - 0.5) * 0.03;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.type = Math.floor(Math.random() * 2); // 0: document/file icon, 1: puzzle/diamond
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.rotation += this.speedRot;
+        if (this.y > canvas.height + 50) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = 0.5;
+
+        const s = this.size;
+        if (this.type === 0) {
+          // Rounded file/page shape
+          ctx.beginPath();
+          ctx.roundRect(-s/2, -s*0.6, s, s*1.2, 4);
+          ctx.fill();
+        } else {
+          // Diamond shape
+          ctx.beginPath();
+          ctx.moveTo(0, -s/2);
+          ctx.lineTo(s/2, 0);
+          ctx.lineTo(0, s/2);
+          ctx.lineTo(-s/2, 0);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 28; i++) {
+      shapesList.push(new FloatingElement());
+    }
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      shapesList.forEach(item => {
+        item.update();
+        item.draw();
+      });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    // --- QUIZ ENGINE FUNCTIONS ---
+
+    function loadQuestion() {
+      answeredCurrent = false;
+      clearInterval(timerInterval);
+      timerSeconds = 45;
+      updateTimerDisplay();
+
+      const q = questionsData[currentQIndex];
+
+      document.getElementById('sectionBadge').innerText = q.section;
+      document.getElementById('qCounter').innerText = `Q ${currentQIndex + 1} / 10`;
+      
+      const progressPercent = ((currentQIndex) / 10) * 100;
+      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+      document.getElementById('qTypeBadge').innerText = q.type;
+      document.getElementById('questionText').innerText = q.question;
+
+      // Code Container
+      const codeContainer = document.getElementById('codeContainer');
+      if (q.code) {
+        codeContainer.innerHTML = `<pre class="code-box"><code>${escapeHTML(q.code)}</code></pre>`;
+      } else {
+        codeContainer.innerHTML = '';
+      }
+
+      // Shuffle options dynamically at runtime
+      currentOptions = [...q.options].sort(() => Math.random() - 0.5);
+
+      const optionsGrid = document.getElementById('optionsGrid');
+      optionsGrid.innerHTML = '';
+
+      currentOptions.forEach((opt, idx) => {
+        const itemWrapper = document.createElement('div');
+        itemWrapper.className = 'option-item';
+
+        const btn = document.createElement('button');
+        btn.className = q.isCodeOptions ? 'option-btn code-option' : 'option-btn';
+        btn.id = `optBtn_${idx}`;
+        btn.innerHTML = `<span>${escapeHTML(opt.text)}</span> <span class="status-icon" id="status_${idx}"></span>`;
+        btn.onclick = () => evaluateAnswer(idx);
+
+        const expDiv = document.createElement('div');
+        expDiv.className = 'btn-explanation';
+        expDiv.id = `expDiv_${idx}`;
+
+        itemWrapper.appendChild(btn);
+        itemWrapper.appendChild(expDiv);
+        optionsGrid.appendChild(itemWrapper);
+      });
+
+      document.getElementById('nextBtn').style.display = 'none';
+
+      // 45-Second Timer
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerDisplay();
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const badge = document.getElementById('timerBadge');
+      badge.innerText = `⏱️ ${timerSeconds}s`;
+      if (timerSeconds <= 10) {
+        badge.style.backgroundColor = '#fee2e2';
+        badge.style.color = '#dc2626';
+      } else {
+        badge.style.backgroundColor = '#fef9c3';
+        badge.style.color = '#854d0e';
+      }
+    }
+
+    function evaluateAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      clearInterval(timerInterval);
+
+      const q = questionsData[currentQIndex];
+      const selectedOpt = currentOptions[selectedIndex];
+      const correctOpt = currentOptions.find(o => o.isCorrect);
+
+      currentOptions.forEach((_, i) => {
+        const btn = document.getElementById(`optBtn_${i}`);
+        if (btn) btn.disabled = true;
+      });
+
+      const isCorrect = selectedOpt.isCorrect;
+
+      if (isCorrect) {
+        score++;
+      }
+
+      userHistory.push({
+        question: q.question,
+        section: q.section,
+        isCorrect: isCorrect,
+        userAnswer: selectedOpt.text,
+        correctAnswer: correctOpt.text,
+        explanation: correctOpt.exp
+      });
+
+      // Reveal explanations directly underneath selected & correct option buttons
+      currentOptions.forEach((opt, i) => {
+        const btn = document.getElementById(`optBtn_${i}`);
+        const statusSpan = document.getElementById(`status_${i}`);
+        const expDiv = document.getElementById(`expDiv_${i}`);
+
+        if (i === selectedIndex) {
+          if (opt.isCorrect) {
+            btn.classList.add('correct');
+            statusSpan.innerText = '✅';
+            expDiv.className = 'btn-explanation correct-exp';
+            expDiv.innerHTML = `<strong>✅ Correct:</strong> ${opt.exp}`;
+          } else {
+            btn.classList.add('incorrect');
+            statusSpan.innerText = '❌';
+            expDiv.className = 'btn-explanation incorrect-exp';
+            expDiv.innerHTML = `<strong>❌ Why this choice is wrong:</strong> ${opt.exp}`;
+          }
+          expDiv.style.display = 'block';
+        } else if (opt.isCorrect) {
+          btn.classList.add('correct');
+          statusSpan.innerText = '💡 Correct Answer';
+          expDiv.className = 'btn-explanation correct-exp';
+          expDiv.innerHTML = `<strong>💡 Correct Answer:</strong> ${opt.exp}`;
+          expDiv.style.display = 'block';
+        }
+      });
+
+      document.getElementById('nextBtn').style.display = 'inline-flex';
+    }
+
+    function handleTimeOut() {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = questionsData[currentQIndex];
+      const correctOpt = currentOptions.find(o => o.isCorrect);
+
+      currentOptions.forEach((opt, i) => {
+        const btn = document.getElementById(`optBtn_${i}`);
+        const statusSpan = document.getElementById(`status_${i}`);
+        const expDiv = document.getElementById(`expDiv_${i}`);
+        if (btn) btn.disabled = true;
+
+        if (opt.isCorrect) {
+          btn.classList.add('correct');
+          statusSpan.innerText = '⏰ Time Up - Correct';
+          expDiv.className = 'btn-explanation correct-exp';
+          expDiv.innerHTML = `<strong>💡 Correct Answer:</strong> ${opt.exp}`;
+          expDiv.style.display = 'block';
+        }
+      });
+
+      userHistory.push({
+        question: q.question,
+        section: q.section,
+        isCorrect: false,
+        userAnswer: "⏰ Time Expired",
+        correctAnswer: correctOpt.text,
+        explanation: correctOpt.exp
+      });
+
+      document.getElementById('nextBtn').style.display = 'inline-flex';
+    }
+
+    function handleNextQuestion() {
+      currentQIndex++;
+      if (currentQIndex < questionsData.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('questionContainer').style.display = 'none';
+      document.getElementById('quizHeader').style.display = 'none';
+      document.getElementById('progressBarBg').style.display = 'none';
+      document.getElementById('controlsContainer').style.display = 'none';
+
+      const resultScreen = document.getElementById('resultScreen');
+      resultScreen.style.display = 'block';
+
+      const totalQuestions = questionsData.length;
+      const needsReviewCount = totalQuestions - score;
+
+      // Update Consolidated Statistics
+      document.getElementById('statTotal').innerText = totalQuestions;
+      document.getElementById('statCorrect').innerText = score;
+      document.getElementById('statReview').innerText = needsReviewCount;
+
+      // Handwritten Tutor Note
+      let feedbackRemark = "";
+      if (score >= 9) {
+        feedbackRemark = "You demonstrated stellar mastery over Python file operations and real-world logic tracing! You're ready to build persistent apps and games.";
+      } else if (score >= 7) {
+        feedbackRemark = "Great work! You have a strong understanding of reading/writing files and tracing conditions and loops. Just brush up on the few items marked for review below.";
+      } else if (score >= 5) {
+        feedbackRemark = "Solid effort! File handling modes and tracing function return values take a little practice. Look closely at the review sheet below to master them.";
+      } else {
+        feedbackRemark = "Good start! Every developer learns by tracing code step-by-step. Review the explanations below and try again—you've got this!";
+      }
+
+      const noteHtml = `
+        Dear Student,<br><br>
+        Well done on completing your <strong>Python File Handling & Logic Revision</strong>! You answered <strong>${score} out of ${totalQuestions}</strong> questions correctly, with <strong>${needsReviewCount}</strong> topic${needsReviewCount === 1 ? '' : 's'} to review.<br><br>
+        ${feedbackRemark}<br><br>
+        Keep practicing, keep experimenting with files and functions, and keep coding!<br><br>
+        Warm regards,<br>
+        <strong>~ Your Python Tutor ✍️🐍</strong>
+      `;
+      document.getElementById('handwrittenNoteText').innerHTML = noteHtml;
+
+      // Consolidated Question Review List
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      userHistory.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = item.isCorrect 
+          ? 'p-4 rounded-xl bg-green-50 border-2 border-green-300' 
+          : 'p-4 rounded-xl bg-rose-50 border-2 border-rose-300';
         
-        const arenaLevelHeader = document.getElementById("arena-level-header");
-        const arenaQuestionText = document.getElementById("arena-question-text");
-        const arenaSyntaxTerminal = document.getElementById("arena-syntax-terminal");
-        const arenaChoicesStack = document.getElementById("arena-choices-stack");
-        
-        const arenaExplanationDrawer = document.getElementById("arena-explanation-drawer");
-        const explanationBodyText = document.getElementById("explanation-body-text");
-        const btnNextStep = document.getElementById("btn-next-step");
+        const statusBadge = item.isCorrect
+          ? `<span class="inline-block bg-green-200 text-green-900 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">✅ Answered Correctly</span>`
+          : `<span class="inline-block bg-rose-200 text-rose-900 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">⚠️ Needs Review</span>`;
 
-        // --- DYNAMIC SHUFFLE HELPER (Fisher-Yates) ---
-        function shuffleQuestionChoices(question) {
-            const correctAnswerText = question.choices[question.correctIdx];
-            for (let i = question.choices.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [question.choices[i], question.choices[j]] = [question.choices[j], question.choices[i]];
-            }
-            question.correctIdx = question.choices.indexOf(correctAnswerText);
-        }
+        card.innerHTML = `
+          <div>${statusBadge}</div>
+          <div class="font-bold text-slate-900 text-sm mb-1.5">${escapeHTML(item.question)}</div>
+          <div class="text-xs text-slate-700 mb-1"><strong>Your Answer:</strong> ${escapeHTML(item.userAnswer)}</div>
+          ${!item.isCorrect ? `<div class="text-xs text-green-800 font-semibold mb-1"><strong>Correct Answer:</strong> ${escapeHTML(item.correctAnswer)}</div>` : ''}
+          <div class="text-xs text-slate-600 mt-1.5 pt-1.5 border-t border-slate-200">${item.explanation}</div>
+        `;
+        reviewList.appendChild(card);
+      });
+    }
 
-        // --- FLOATING CANDY SPIRALS ANIMATION ---
-        const spiralCanvas = document.getElementById("spiralCanvas");
-        const spiralCtx = spiralCanvas.getContext("2d");
-        let spiralItems = [];
+    function showHomeScreen() {
+      clearInterval(timerInterval);
+      document.getElementById('homeScreen').style.display = 'block';
+      document.getElementById('quizHeader').style.display = 'none';
+      document.getElementById('progressBarBg').style.display = 'none';
+      document.getElementById('questionContainer').style.display = 'none';
+      document.getElementById('controlsContainer').style.display = 'none';
+      document.getElementById('resultScreen').style.display = 'none';
+    }
 
-        function resizeSpiralCanvas() {
-            spiralCanvas.width = window.innerWidth;
-            spiralCanvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeSpiralCanvas);
-        resizeSpiralCanvas();
+    function startQuiz() {
+      currentQIndex = 0;
+      score = 0;
+      userHistory = [];
+      document.getElementById('homeScreen').style.display = 'none';
+      document.getElementById('quizHeader').style.display = 'flex';
+      document.getElementById('progressBarBg').style.display = 'block';
+      document.getElementById('questionContainer').style.display = 'block';
+      document.getElementById('controlsContainer').style.display = 'flex';
+      document.getElementById('resultScreen').style.display = 'none';
+      loadQuestion();
+    }
 
-        const candyColors = ["#38BDF8", "#818CF8", "#F472B6", "#FBBF24", "#34D399"];
+    function escapeHTML(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
 
-        for (let i = 0; i < 24; i++) {
-            spiralItems.push({
-                x: Math.random() * spiralCanvas.width,
-                y: Math.random() * spiralCanvas.height,
-                radius: Math.random() * 12 + 10,
-                speedY: Math.random() * 0.6 + 0.3,
-                rot: Math.random() * Math.PI * 2,
-                rotSpeed: (Math.random() * 0.04) - 0.02,
-                color: candyColors[i % candyColors.length]
-            });
-        }
-
-        function drawFloatingSpirals() {
-            spiralCtx.clearRect(0, 0, spiralCanvas.width, spiralCanvas.height);
-
-            spiralItems.forEach(sp => {
-                sp.y -= sp.speedY;
-                sp.rot += sp.rotSpeed;
-
-                if (sp.y < -30) {
-                    sp.y = spiralCanvas.height + 30;
-                    sp.x = Math.random() * spiralCanvas.width;
-                }
-
-                spiralCtx.save();
-                spiralCtx.translate(sp.x, sp.y);
-                spiralCtx.rotate(sp.rot);
-                spiralCtx.strokeStyle = sp.color;
-                spiralCtx.lineWidth = 2.5;
-                spiralCtx.beginPath();
-
-                for (let a = 0; a < Math.PI * 3.5; a += 0.2) {
-                    let r = (a / (Math.PI * 3.5)) * sp.radius;
-                    let px = r * Math.cos(a);
-                    let py = r * Math.sin(a);
-                    if (a === 0) spiralCtx.moveTo(px, py);
-                    else spiralCtx.lineTo(px, py);
-                }
-                spiralCtx.stroke();
-                spiralCtx.restore();
-            });
-
-            requestAnimationFrame(drawFloatingSpirals);
-        }
-        drawFloatingSpirals();
-
-        // --- VIEW SWITCHER ---
-        function switchGameView(targetPanel) {
-            viewHome.classList.remove("active");
-            viewArena.classList.remove("active");
-            viewReport.classList.remove("active");
-            targetPanel.classList.add("active");
-        }
-
-        // --- QUIZ LIFECYCLE ---
-        function initializeQuizArena() {
-            activeIndex = 0;
-            runningScore = 0;
-            l1Points = 0; 
-            l2Points = 0; 
-            userResponsesLog = [];
-            hudScoreTracker.innerText = "⭐ Score: 0";
-            
-            fullQuizChallengesRepo.forEach(shuffleQuestionChoices);
-
-            switchGameView(viewArena);
-            displayActiveChallengeCard();
-        }
-
-        function displayActiveChallengeCard() {
-            phaseLocked = false;
-            arenaExplanationDrawer.style.display = "none";
-            btnNextStep.style.display = "none";
-            
-            arenaChoicesStack.innerHTML = "";
-            arenaSyntaxTerminal.style.display = "none";
-
-            const currentObj = fullQuizChallengesRepo[activeIndex];
-            
-            hudIndexTracker.innerText = `Question ${activeIndex + 1}/10`;
-            arenaQuestionText.innerText = currentObj.prompt;
-
-            if (activeIndex < 5) {
-                arenaLevelHeader.innerText = "Part 1: Spot Syntax & Logic Errors 🛠️";
-            } else {
-                arenaLevelHeader.innerText = "Part 2: Find Missing Logic & Code Errors 🔍";
-            }
-
-            if (currentObj.code) {
-                arenaSyntaxTerminal.innerText = currentObj.code;
-                arenaSyntaxTerminal.style.display = "block";
-            }
-
-            buildSelectionGrid(currentObj);
-            triggerCountdownClock();
-        }
-
-        function triggerCountdownClock() {
-            clearInterval(clockIntervalRef);
-            const totalTime = 60;
-            secondsRemaining = totalTime;
-            arenaTimerFill.style.width = "100%";
-            arenaTimerText.innerText = `${totalTime}s`;
-
-            clockIntervalRef = setInterval(() => {
-                secondsRemaining -= 0.1;
-                let pct = (secondsRemaining / totalTime) * 100;
-                arenaTimerFill.style.width = `${Math.max(0, pct)}%`;
-                arenaTimerText.innerText = `${Math.ceil(secondsRemaining)}s`;
-
-                if (secondsRemaining <= 0) {
-                    clearInterval(clockIntervalRef);
-                    processRoundTimeout();
-                }
-            }, 100);
-        }
-
-        function buildSelectionGrid(dataObj) {
-            dataObj.choices.forEach((textStr, iKey) => {
-                const btn = document.createElement("button");
-                btn.className = "choice-item-btn";
-                btn.innerText = textStr;
-                btn.onclick = () => parseSelectionChoiceInput(iKey, btn);
-                arenaChoicesStack.appendChild(btn);
-            });
-        }
-
-        function parseSelectionChoiceInput(userClickedIdx, elementNodeRef) {
-            if (phaseLocked) return;
-            phaseLocked = true;
-            clearInterval(clockIntervalRef);
-
-            const questObj = fullQuizChallengesRepo[activeIndex];
-            const optionsArray = arenaChoicesStack.children;
-            const isCorrect = (userClickedIdx === questObj.correctIdx);
-
-            userResponsesLog.push({
-                index: activeIndex + 1,
-                prompt: questObj.prompt,
-                code: questObj.code || null,
-                userChoiceText: questObj.choices[userClickedIdx],
-                correctChoiceText: questObj.choices[questObj.correctIdx],
-                isCorrect: isCorrect,
-                explanation: questObj.explanation
-            });
-
-            if (isCorrect) {
-                elementNodeRef.classList.add("flash-green");
-                runningScore++;
-                tallyCategoryPerformanceMetrics();
-                hudScoreTracker.innerText = `⭐ Score: ${runningScore}`;
-            } else {
-                elementNodeRef.classList.add("flash-red");
-                optionsArray[questObj.correctIdx].classList.add("flash-green");
-            }
-
-            displayExplanationDrawer(questObj.explanation);
-        }
-
-        function tallyCategoryPerformanceMetrics() {
-            if (activeIndex < 5) {
-                l1Points++;
-            } else {
-                l2Points++;
-            }
-        }
-
-        function processRoundTimeout() {
-            phaseLocked = true;
-            const currentObj = fullQuizChallengesRepo[activeIndex];
-            const optionsArray = arenaChoicesStack.children;
-
-            userResponsesLog.push({
-                index: activeIndex + 1,
-                prompt: currentObj.prompt,
-                code: currentObj.code || null,
-                userChoiceText: "Time ran out (No response)",
-                correctChoiceText: currentObj.choices[currentObj.correctIdx],
-                isCorrect: false,
-                explanation: currentObj.explanation
-            });
-
-            optionsArray[currentObj.correctIdx].classList.add("flash-green");
-            displayExplanationDrawer(currentObj.explanation);
-        }
-
-        function displayExplanationDrawer(summaryText) {
-            explanationBodyText.innerText = summaryText;
-            arenaExplanationDrawer.style.display = "block";
-            btnNextStep.style.display = "inline-block";
-        }
-
-        function advanceToNextQuestCard() {
-            activeIndex++;
-            if (activeIndex < fullQuizChallengesRepo.length) {
-                displayActiveChallengeCard();
-            } else {
-                compileFinalReportCardSummary();
-            }
-        }
-
-        function compileFinalReportCardSummary() {
-            switchGameView(viewReport);
-            const totalQuestions = fullQuizChallengesRepo.length;
-            const wrongAnswersCount = totalQuestions - runningScore;
-
-            document.getElementById("rep-l1-score").innerText = `${l1Points} / 5`;
-            document.getElementById("rep-l2-score").innerText = `${l2Points} / 5`;
-            document.getElementById("rep-correct-count").innerText = `${runningScore} Questions`;
-            document.getElementById("rep-wrong-count").innerText = `${wrongAnswersCount} Questions`;
-            document.getElementById("rep-grand-total").innerText = `${runningScore} / ${totalQuestions}`;
-
-            const percentageVal = Math.round((runningScore / totalQuestions) * 100);
-            document.getElementById("rep-percentage").innerText = `${percentageVal}%`;
-
-            const noteElement = document.getElementById("handwritten-note-body");
-            if (runningScore >= 8) {
-                noteElement.innerText = `Impressive work! You scored ${runningScore} out of 10 (${percentageVal}%), catching sneaky logic bugs and filling in missing code like a pro game developer. Ready for the next level!`;
-            } else if (runningScore >= 5) {
-                noteElement.innerText = `Solid effort completing all 10 challenges! You got ${runningScore} right and ${wrongAnswersCount} to review. Check the breakdown below—spotting loop resets and missing steps gets easier every time!`;
-            } else {
-                noteElement.innerText = `Good effort tackling these real-world Python challenges! You got ${runningScore} right and ${wrongAnswersCount} to review. Walk through the explanations below step-by-step and try another round to level up your debugging skills!`;
-            }
-
-            renderDetailedReviewLog("all");
-        }
-
-        // --- DETAILED LOG RENDERING ---
-        function renderDetailedReviewLog(filter) {
-            const container = document.getElementById("review-items-container");
-            container.innerHTML = "";
-
-            const filteredLogs = userResponsesLog.filter(item => {
-                if (filter === "correct") return item.isCorrect;
-                if (filter === "wrong") return !item.isCorrect;
-                return true;
-            });
-
-            if (filteredLogs.length === 0) {
-                container.innerHTML = `<div style="text-align: center; color: #64748B; padding: 16px; font-weight: 600;">No questions in this section!</div>`;
-                return;
-            }
-
-            filteredLogs.forEach(log => {
-                const itemDiv = document.createElement("div");
-                itemDiv.className = `review-item ${log.isCorrect ? 'correct' : 'wrong'}`;
-
-                let html = `
-                    <div style="font-weight: 700; margin-bottom: 4px;">
-                        <span>Q${log.index}: ${log.prompt}</span>
-                        <span style="float: right;">${log.isCorrect ? '✅ Correct' : '❌ Needs Review'}</span>
-                    </div>
-                `;
-
-                if (log.code) {
-                    html += `<pre style="background: #F1F5F9; padding: 6px 10px; border-radius: 6px; font-size: 11px; margin: 4px 0;">${log.code}</pre>`;
-                }
-
-                html += `
-                    <div style="font-size: 12px; margin-top: 4px;">
-                        <div><strong>Your choice:</strong> <span style="color: ${log.isCorrect ? '#166534' : '#991B1B'};">${log.userChoiceText}</span></div>
-                        ${!log.isCorrect ? `<div><strong>Correct answer:</strong> <span style="color: #166534;">${log.correctChoiceText}</span></div>` : ''}
-                        <div style="color: #475569; margin-top: 4px;"><em>💡 ${log.explanation}</em></div>
-                    </div>
-                `;
-
-                itemDiv.innerHTML = html;
-                container.appendChild(itemDiv);
-            });
-        }
-
-        function filterReviewLogs(type, btnElement) {
-            const allTabs = document.querySelectorAll(".tab-btn");
-            allTabs.forEach(b => b.classList.remove("active"));
-            btnElement.classList.add("active");
-            renderDetailedReviewLog(type);
-        }
-
-        function returnToCoverSplash() {
-            switchGameView(viewHome);
-        }
-
-        // Event listeners
-        document.getElementById("btn-start-quiz").addEventListener("click", initializeQuizArena);
-        document.getElementById("btn-next-step").addEventListener("click", advanceToNextQuestCard);
-        document.getElementById("btn-restart-quiz").addEventListener("click", returnToCoverSplash);
-    </script>
+    // Initialize home page view on load
+    showHomeScreen();
+  </script>
 </body>
 </html>
