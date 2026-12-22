@@ -3,25 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Python & AI Revision Quiz - 15 Year Old Level</title>
-  <!-- Load Google Fonts & Tailwind CSS -->
+  <title>Python Revision - Data Analytics & Matplotlib</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fira+Code:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fira+Code:wght@500;600&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      font-family: 'Fredoka', cursive, sans-serif;
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 50%, #facc15 100%);
       min-height: 100vh;
-      color: #f8fafc;
+      color: #1e293b;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -30,117 +23,89 @@
       position: relative;
       overflow-x: hidden;
     }
-
-    /* Animated Tech Grid / Neural Nodes Canvas */
-    #aiCanvas {
+    #bgCanvas {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       pointer-events: none;
       z-index: 0;
     }
-
     .app-container {
       position: relative;
       z-index: 10;
       width: 100%;
       max-width: 840px;
     }
-
-    /* Main Card */
     .card {
       background: #ffffff;
-      color: #0f172a;
       border-radius: 24px;
       padding: 32px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      border: 3px solid #38bdf8;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 4px solid #f59e0b;
       transition: all 0.3s ease;
     }
-
     .badge {
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 6px 14px;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 8px 16px;
       border-radius: 50px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border: 1.5px solid #38bdf8;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 2px solid #f59e0b;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-
     .timer-badge {
-      background: #fee2e2;
-      color: #dc2626;
-      border-color: #ef4444;
-      font-size: 1rem;
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #f59e0b;
+      font-size: 1.05rem;
       transition: all 0.3s ease;
     }
-
     .progress-bar-bg {
       width: 100%;
-      height: 12px;
+      height: 14px;
       background: #e2e8f0;
       border-radius: 20px;
       overflow: hidden;
       margin-bottom: 24px;
-      border: 1.5px solid #cbd5e1;
+      border: 2px solid #cbd5e1;
     }
-
     .progress-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      background: linear-gradient(90deg, #10b981, #059669);
       width: 0%;
-      transition: width 0.3s ease;
+      transition: width 0.4s ease;
     }
-
-    /* Code Box */
     .code-box {
       background: #0f172a;
       color: #f8fafc;
       font-family: 'Fira Code', monospace;
       padding: 16px 20px;
       border-radius: 14px;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       line-height: 1.6;
       margin-bottom: 20px;
       overflow-x: auto;
-      border-left: 6px solid #0284c7;
+      border-left: 6px solid #3b82f6;
       box-shadow: inset 0 2px 6px rgba(0,0,0,0.3);
       white-space: pre;
     }
-
-    /* Option Item Card */
-    .options-grid-2x2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .options-grid-1col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
     .option-item {
       display: flex;
       flex-direction: column;
+      margin-bottom: 12px;
     }
-
     .option-btn {
       background: #f8fafc;
-      border: 2.5px solid #cbd5e1;
+      border: 3px solid #cbd5e1;
       border-radius: 16px;
       padding: 14px 20px;
-      font-size: 1rem;
-      font-family: 'Inter', sans-serif;
+      font-size: 1.02rem;
+      font-family: 'Fredoka', sans-serif;
       font-weight: 500;
-      color: #1e293b;
+      color: #334155;
       text-align: left;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -151,20 +116,22 @@
       user-select: none;
       width: 100%;
     }
-
     .option-btn.code-option {
       font-family: 'Fira Code', monospace;
-      font-size: 0.9rem;
-      line-height: 1.5;
+      font-size: 0.95rem;
       white-space: pre-wrap;
     }
-
     .option-btn:hover:not(:disabled) {
-      background: #f0f9ff;
-      border-color: #0284c7;
+      background: #f1f5f9;
+      border-color: #f59e0b;
       transform: translateY(-2px);
     }
-
+    .option-btn.selected {
+      background: #fef9c3 !important;
+      border-color: #eab308 !important;
+      color: #854d0e !important;
+      font-weight: 600;
+    }
     .option-btn.correct {
       background: #dcfce7 !important;
       border-color: #22c55e !important;
@@ -173,7 +140,6 @@
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
     }
-
     .option-btn.incorrect {
       background: #fee2e2 !important;
       border-color: #ef4444 !important;
@@ -181,119 +147,119 @@
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
     }
-
-    .option-btn:disabled {
-      cursor: default;
+    .option-btn.missed {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+      font-weight: 600;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
     }
-
-    /* Explanation Box Directly Under Button */
+    .option-btn:disabled { cursor: default; }
     .btn-explanation {
       display: none;
       padding: 12px 16px;
       border-bottom-left-radius: 16px;
       border-bottom-right-radius: 16px;
-      font-size: 0.92rem;
-      line-height: 1.5;
+      font-size: 0.95rem;
+      line-height: 1.45;
       animation: fadeIn 0.25s ease-in-out;
     }
-
     .btn-explanation.correct-exp {
       background: #f0fdf4;
-      border: 2.5px solid #22c55e;
+      border: 3px solid #22c55e;
       border-top: none;
       color: #14532d;
     }
-
     .btn-explanation.incorrect-exp {
       background: #fef2f2;
-      border: 2.5px solid #ef4444;
+      border: 3px solid #ef4444;
       border-top: none;
       color: #7f1d1d;
     }
-
-    /* Report Card Styling */
-    .report-card-header {
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      border: 2px solid #7dd3fc;
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 24px;
-    }
-
-    .handwritten-note {
+    .btn-explanation.missed-exp {
       background: #fffbeb;
-      background-image: linear-gradient(#e0f2fe 1px, transparent 1px);
+      border: 3px solid #f59e0b;
+      border-top: none;
+      color: #78350f;
+    }
+    .handwritten-note {
+      background: #fffde7;
+      background-image: linear-gradient(#e1f5fe 1px, transparent 1px);
       background-size: 100% 28px;
-      border: 2px solid #f59e0b;
+      border: 2px solid #fbc02d;
       border-radius: 16px;
-      padding: 24px;
-      margin: 20px 0;
+      padding: 28px 24px;
+      margin: 24px 0;
       text-align: left;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-      transform: rotate(-0.5deg);
+      box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.08), -2px -2px 0px #fff;
+      transform: rotate(-1deg);
       position: relative;
     }
-
+    .handwritten-note::before {
+      content: '📌';
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.8rem;
+    }
     .note-content {
       font-family: 'Caveat', cursive;
-      font-size: 1.6rem;
-      color: #1e3a8a;
+      font-size: 1.65rem;
+      color: #1a237e;
       line-height: 1.45;
     }
-
     .btn-action {
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      color: #ffffff;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
       border: none;
       padding: 14px 36px;
       border-radius: 50px;
-      font-size: 1.1rem;
-      font-family: 'Inter', sans-serif;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-
     .btn-action:hover {
       transform: scale(1.04);
-      background: linear-gradient(135deg, #0369a1, #075985);
+      background: linear-gradient(135deg, #d97706, #b45309);
     }
-
+    .btn-action:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     @media (max-width: 640px) {
       .card { padding: 20px; }
       .note-content { font-size: 1.4rem; }
-      .options-grid-2x2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Animated AI Neural Network Canvas -->
-  <canvas id="aiCanvas"></canvas>
+  <canvas id="bgCanvas"></canvas>
 
   <div class="app-container">
     <div class="card" id="quizCard">
 
-      <!-- Home Landing Page -->
+      <!-- Home Screen -->
       <div class="text-center py-8" id="homeScreen">
-        <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-8 tracking-tight">Python Revision</h1>
+        <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Python Revision</h1>
+       
         <button class="btn-action text-xl px-12 py-4" onclick="startQuiz()">
-          🚀 Start Revision (30s / Question)
+          Start Quiz
         </button>
       </div>
 
       <!-- Quiz Header -->
       <div class="quiz-header flex justify-between items-center mb-5 flex-wrap gap-3" id="quizHeader" style="display: none;">
-        <span class="badge" id="sectionBadge">Part 1: Code Snippets</span>
+        <span class="badge" id="sectionBadge">Data Analytics</span>
         <span class="badge" id="qCounter">Q 1 / 10</span>
         <span class="badge timer-badge" id="timerBadge">⏱️ 30s</span>
         <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 px-4 py-1.5 rounded-full text-sm font-semibold transition" onclick="showHomeScreen()">🏠 Home</button>
@@ -306,14 +272,16 @@
 
       <!-- Question Container -->
       <div id="questionContainer" style="display: none;">
-        <div class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-2" id="qTypeBadge">CODE SNIPPET SELECTION</div>
-        <h2 class="text-lg md:text-xl font-bold text-slate-900 mb-4 leading-snug" id="questionText">Loading question...</h2>
-        <div id="codeContainer"></div>
-        
-        <div class="text-sm font-semibold text-slate-500 mb-3" id="instructionText">Select the correct option:</div>
-        
-        <!-- Options List -->
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2" id="qTypeBadge">SINGLE CHOICE</div>
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-4 leading-snug" id="questionText">Loading question...</h2>
+        <div id="visualContainer"></div>
+        <div class="text-sm font-semibold text-slate-500 mb-3" id="instructionText">Select one option:</div>
         <div id="optionsGrid"></div>
+        <div class="flex justify-end mt-4 mb-2" id="multiSubmitContainer" style="display: none;">
+          <button class="btn-action text-base px-8 py-3" id="submitMultiBtn" onclick="submitMultiAnswer()">
+            ✅ Submit Selections
+          </button>
+        </div>
       </div>
 
       <!-- Controls -->
@@ -323,46 +291,38 @@
         </button>
       </div>
 
-      <!-- Final Report Card Screen -->
-      <div class="text-center py-2" id="resultScreen" style="display: none;">
-        <div class="report-card-header">
-          <span class="inline-block bg-sky-600 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">Official Revision Report Card</span>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Python & AI Assessment Summary</h2>
-          
-          <!-- Marks & Stats Grid -->
-          <div class="grid grid-cols-3 gap-3 mt-5 max-w-xl mx-auto">
-            <div class="bg-white border-2 border-sky-200 rounded-2xl p-4 shadow-sm">
-              <div class="text-2xl md:text-3xl font-extrabold text-sky-600" id="statMarks">0 / 10</div>
-              <div class="text-xs font-bold uppercase text-slate-600 mt-1">Total Marks</div>
-            </div>
-            <div class="bg-green-50 border-2 border-green-300 rounded-2xl p-4 shadow-sm">
-              <div class="text-2xl md:text-3xl font-extrabold text-green-600" id="statCorrect">0</div>
-              <div class="text-xs font-bold uppercase text-green-800 mt-1">Answered Correctly</div>
-            </div>
-            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 shadow-sm">
-              <div class="text-2xl md:text-3xl font-extrabold text-rose-600" id="statReview">0</div>
-              <div class="text-xs font-bold uppercase text-rose-800 mt-1">Needs Review</div>
-            </div>
+      <!-- Result Screen -->
+      <div class="text-center py-4" id="resultScreen" style="display: none;">
+        <h2 class="text-3xl font-bold text-slate-900 mb-2">🎉 Quiz Completed! 🎉</h2>
+        <div class="text-5xl font-extrabold text-amber-600 my-4" id="finalScore">0 / 10</div>
+        <p class="text-lg text-slate-600 mb-4" id="scoreSummary">Great job finishing your Data Analytics &amp; Matplotlib revision!</p>
+
+        <!-- Stats Recap -->
+        <div class="grid grid-cols-2 gap-3 my-4 max-w-md mx-auto">
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+            <div class="text-xl font-extrabold text-emerald-700" id="statCorrect">0</div>
+            <div class="text-xs font-bold uppercase text-emerald-800">Correct Answers</div>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3">
+            <div class="text-xl font-extrabold text-rose-700" id="statReview">0</div>
+            <div class="text-xs font-bold uppercase text-rose-800">Needs Review</div>
           </div>
         </div>
 
-        <!-- Tutor Remarks Note -->
+        <!-- Handwritten Performance Recap Note -->
         <div class="handwritten-note">
           <div class="note-content" id="handwrittenNoteText"></div>
         </div>
 
-        <!-- Consolidated Breakdown: Answered Correctly vs Needs Review -->
-        <div class="text-left mt-6 bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 md:p-6">
-          <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
-            <h3 class="text-lg md:text-xl font-bold text-slate-800 flex items-center gap-2">📋 Question-by-Question Report</h3>
-            <span class="text-xs font-semibold bg-slate-200 text-slate-700 px-3 py-1 rounded-full">1 Mark Each</span>
-          </div>
-          <div id="reviewList" class="space-y-3"></div>
+        <!-- Detailed Review Summary List -->
+        <div class="text-left mt-8 bg-slate-50 border-2 border-slate-200 rounded-2xl p-6">
+          <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">📋 Correct Answers &amp; Notes Review</h3>
+          <div id="reviewList" class="space-y-3 max-h-96 overflow-y-auto pr-2"></div>
         </div>
 
-        <div class="flex justify-center gap-4 flex-wrap mt-8">
-          <button class="btn-action" onclick="startQuiz()">🔄 Retake Revision</button>
-          <button class="btn-action" style="background: linear-gradient(135deg, #475569, #334155);" onclick="showHomeScreen()">🏠 Back to Home</button>
+        <div class="flex justify-center gap-4 flex-wrap mt-6">
+          <button class="btn-action" onclick="startQuiz()">🔄 Try Again</button>
+          <button class="btn-action" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);" onclick="showHomeScreen()">🏠 Back to Home</button>
         </div>
       </div>
 
@@ -370,316 +330,171 @@
   </div>
 
   <script>
-    // --- 10-QUESTION DATASET (5 Code Snippets + 5 Python AI Questions) ---
+    const TIMER_LIMIT = 30;
+
     const questionsData = [
-      // PART 1: FINDING THE CORRECT CODE SNIPPET (Q1 - Q5)
       {
         id: 1,
-        section: "Part 1: Code Snippets 💻",
-        type: "SNIPPET: CONDITIONS (ELIF / ELSE)",
-        question: "1. Choose the correct Python snippet that checks a student's marks and prints 'Distinction' for 85+, 'Pass' for 40 to 84, and 'Fail' otherwise:",
-        isCodeOptions: true,
+        section: "Data Analytics 📊",
+        type: "SINGLE CHOICE",
+        hasTimer: true,
+        question: "1. Which type of data has a clear and meaningful order and ranking?",
         options: [
-          { 
-            text: "if marks >= 85:\n    print(\"Distinction\")\nelif marks >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")", 
-            isCorrect: true, 
-            exp: "Correct! Using 'if', 'elif', and 'else' with proper colons ':' and 4-space indentation evaluates the ranges in the right top-down order." 
-          },
-          { 
-            text: "if marks >= 85:\n    print(\"Distinction\")\nelse if marks >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")", 
-            isCorrect: false, 
-            exp: "Incorrect! Python uses 'elif' rather than 'else if'." 
-          },
-          { 
-            text: "if marks => 85:\n    print(\"Distinction\")\nelif marks => 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")", 
-            isCorrect: false, 
-            exp: "Incorrect! Greater-than-or-equal in Python is '>=', not '=>'." 
-          },
-          { 
-            text: "if marks >= 40:\n    print(\"Pass\")\nelif marks >= 85:\n    print(\"Distinction\")\nelse:\n    print(\"Fail\")", 
-            isCorrect: false, 
-            exp: "Incorrect! Checking '>= 40' first traps scores like 92 inside 'Pass', so 'Distinction' would never be reached!" 
-          }
+          { text: "Ordinal", isCorrect: true, exp: "Correct! Ordinal data has categories with a clear ranking or order (like 1st, 2nd, 3rd or Low, Medium, High)." },
+          { text: "Nominal", isCorrect: false, exp: "Incorrect! Nominal data has categories with no natural order or ranking." },
+          { text: "Boolean", isCorrect: false, exp: "Incorrect! Boolean only stores True or False values." },
+          { text: "Text String", isCorrect: false, exp: "Incorrect! A text string is just a programming data type, not a statistical ranking type." }
         ]
       },
       {
         id: 2,
-        section: "Part 1: Code Snippets 💻",
-        type: "SNIPPET: FUNCTIONS WITH RETURN",
-        question: "2. Which snippet properly defines a function 'calculate_total' that takes 'price' and 'tax', adds them, returns the result, and prints it?",
-        isCodeOptions: true,
+        section: "Data Analytics 📊",
+        type: "SINGLE CHOICE",
+        hasTimer: true,
+        question: "2. A school has Red House, Blue House, Green House, and Yellow House. What type of data is this?",
         options: [
-          { 
-            text: "def calculate_total(price, tax):\n    return price + tax\n\nbill = calculate_total(200, 18)\nprint(bill)", 
-            isCorrect: true, 
-            exp: "Correct! The function uses 'return' to send back the sum, which is captured in 'bill' and printed." 
-          },
-          { 
-            text: "def calculate_total(price, tax)\n    return price + tax\n\nbill = calculate_total(200, 18)\nprint(bill)", 
-            isCorrect: false, 
-            exp: "Incorrect! Missing the colon ':' at the end of 'def calculate_total(price, tax)'." 
-          },
-          { 
-            text: "def calculate_total(price, tax):\n    print(price + tax)\n\nbill = calculate_total(200, 18)\nprint(bill + 10)", 
-            isCorrect: false, 
-            exp: "Incorrect! Because the function only prints instead of returning, 'bill' becomes None and 'bill + 10' crashes with a TypeError." 
-          },
-          { 
-            text: "function calculate_total(price, tax):\n    return price + tax\n\nprint(calculate_total(200, 18))", 
-            isCorrect: false, 
-            exp: "Incorrect! Python defines functions with 'def', not 'function'." 
-          }
+          { text: "Categorical data", isCorrect: true, exp: "Correct! House names group students into distinct categories with no numeric ranking, making it categorical data." },
+          { text: "Ordinal data", isCorrect: false, exp: "Incorrect! There is no inherent order or rank between Red, Blue, Green, and Yellow houses." },
+          { text: "Continuous numerical data", isCorrect: false, exp: "Incorrect! House names are labels, not measured numbers." },
+          { text: "Float data", isCorrect: false, exp: "Incorrect! Float is for decimal numbers." }
         ]
       },
       {
         id: 3,
-        section: "Part 1: Code Snippets 💻",
-        type: "SNIPPET: FOR LOOPS & FILTERING",
-        question: "3. Which snippet correctly loops through a list of temperatures and prints only temperatures above 30°C?",
-        isCodeOptions: true,
+        section: "Matplotlib 📈",
+        type: "SINGLE CHOICE",
+        hasTimer: true,
+        question: "3. Which Python library is commonly used for plotting graphs and charts?",
         options: [
-          { 
-            text: "temps = [28, 33, 29, 36]\nfor t in temps:\n    if t > 30:\n        print(t)", 
-            isCorrect: true, 
-            exp: "Correct! The 'for' loop checks each element 't' and prints it only when 't > 30' is True." 
-          },
-          { 
-            text: "temps = [28, 33, 29, 36]\nfor t in temps:\n    if temps > 30:\n        print(t)", 
-            isCorrect: false, 
-            exp: "Incorrect! 'temps > 30' compares the entire list to 30 instead of comparing the loop item 't'." 
-          },
-          { 
-            text: "temps = [28, 33, 29, 36]\nfor t in range(temps):\n    if t > 30:\n        print(t)", 
-            isCorrect: false, 
-            exp: "Incorrect! range() expects an integer, not a list; iterate directly with 'for t in temps:'." 
-          },
-          { 
-            text: "temps = [28, 33, 29, 36]\nfor t in temps\n    if t > 30\n        print(t)", 
-            isCorrect: false, 
-            exp: "Incorrect! Both the 'for' line and the 'if' line are missing colons ':'." 
-          }
+          { text: "Matplotlib", isCorrect: true, exp: "Correct! Matplotlib (especially matplotlib.pyplot as plt) is the standard Python library for creating graphs." },
+          { text: "Random", isCorrect: false, exp: "Incorrect! 'random' generates random numbers, not graphs." },
+          { text: "Time", isCorrect: false, exp: "Incorrect! 'time' handles clocks and delays, not plotting." },
+          { text: "OS", isCorrect: false, exp: "Incorrect! 'os' interacts with files and folders on your computer." }
         ]
       },
       {
         id: 4,
-        section: "Part 1: Code Snippets 💻",
-        type: "SNIPPET: WHILE LOOP ACCUMULATOR",
-        question: "4. Which snippet correctly uses a 'while' loop to sum the numbers from 1 to 5 (1 + 2 + 3 + 4 + 5)?",
+        section: "Matplotlib 📈",
+        type: "MULTI_SELECT",
+        hasTimer: true,
+        question: "4. Select ALL the correct Matplotlib markers from the options below:",
         isCodeOptions: true,
         options: [
-          { 
-            text: "i = 1\ntotal = 0\nwhile i <= 5:\n    total += i\n    i += 1\nprint(total)", 
-            isCorrect: true, 
-            exp: "Correct! 'i' runs from 1 up to 5 (inclusive), adding each value to 'total' and incrementing 'i' by 1 each step." 
-          },
-          { 
-            text: "i = 1\ntotal = 0\nwhile i <= 5:\n    total += i\nprint(total)", 
-            isCorrect: false, 
-            exp: "Incorrect! Because 'i' is never incremented inside the loop, 'i <= 5' stays True forever (infinite loop)." 
-          },
-          { 
-            text: "i = 1\ntotal = 0\nwhile i < 5:\n    total += i\n    i += 1\nprint(total)", 
-            isCorrect: false, 
-            exp: "Incorrect! 'i < 5' stops at 4, missing the number 5." 
-          },
-          { 
-            text: "i = 1\nwhile i <= 5:\n    total = 0\n    total += i\n    i += 1\nprint(total)", 
-            isCorrect: false, 
-            exp: "Incorrect! Setting 'total = 0' inside the loop resets the sum back to zero on every iteration!" 
-          }
+          { text: "'o'", isCorrect: true, exp: "Correct! 'o' draws a circle marker on each data point." },
+          { text: "'s'", isCorrect: true, exp: "Correct! 's' draws a square marker." },
+          { text: "'D'", isCorrect: true, exp: "Correct! 'D' draws a diamond marker." },
+          { text: "'*'", isCorrect: true, exp: "Correct! '*' draws a star marker." },
+          { text: "'#'", isCorrect: false, exp: "Incorrect! '#' is not a valid Matplotlib marker symbol." },
+          { text: "'@'", isCorrect: false, exp: "Incorrect! '@' is not a valid Matplotlib marker symbol." }
         ]
       },
       {
         id: 5,
-        section: "Part 1: Code Snippets 💻",
-        type: "SNIPPET: LIST & FUNCTION LOGIC",
-        question: "5. Which snippet defines a function that counts how many even numbers exist inside a given list?",
+        section: "Matplotlib 📈",
+        type: "MULTI_SELECT",
+        hasTimer: true,
+        question: "5. Select ALL the valid line styles used in Matplotlib graphs:",
         isCodeOptions: true,
         options: [
-          { 
-            text: "def count_evens(nums):\n    count = 0\n    for n in nums:\n        if n % 2 == 0:\n            count += 1\n    return count", 
-            isCorrect: true, 
-            exp: "Correct! 'n % 2 == 0' checks if a number has zero remainder when divided by 2, incrementing 'count' and returning it after the loop finishes." 
-          },
-          { 
-            text: "def count_evens(nums):\n    count = 0\n    for n in nums:\n        if n % 2 == 0:\n            count += 1\n        return count", 
-            isCorrect: false, 
-            exp: "Incorrect! 'return count' is indented inside the 'for' loop, so it exits immediately on the very first item!" 
-          },
-          { 
-            text: "def count_evens(nums):\n    count = 0\n    for n in nums:\n        if n / 2 == 0:\n            count += 1\n    return count", 
-            isCorrect: false, 
-            exp: "Incorrect! Division '/' checks if n divided by 2 equals 0, whereas modulo '%' checks the remainder." 
-          },
-          { 
-            text: "def count_evens(nums):\n    count = 0\n    for n in nums:\n        if n % 2 = 0:\n            count += 1\n    return count", 
-            isCorrect: false, 
-            exp: "Incorrect! Single '=' is assignment; equality comparison requires '=='." 
-          }
+          { text: "'--'", isCorrect: true, exp: "Correct! '--' draws a dashed line." },
+          { text: "'-'", isCorrect: true, exp: "Correct! '-' draws a solid line." },
+          { text: "':'", isCorrect: true, exp: "Correct! ':' draws a dotted line." },
+          { text: "'-.'", isCorrect: true, exp: "Correct! '-.' draws a dash-dot line." },
+          { text: "'=='", isCorrect: false, exp: "Incorrect! '==' is a comparison operator, not a Matplotlib line style." },
+          { text: "'//'", isCorrect: false, exp: "Incorrect! '//' is floor division, not a line style." }
         ]
       },
-
-      // PART 2: PYTHON AI CONCEPTS & PROJECTS (Q6 - Q10)
       {
         id: 6,
-        section: "Part 2: Python AI Systems 🤖",
-        type: "SMART ATTENDANCE SYSTEM",
-        question: "6. In a Smart Attendance System, what happens during the training phase so the system can recognize registered students later?",
-        isCodeOptions: false,
+        section: "Matplotlib 📈",
+        type: "TRUE_FALSE",
+        hasTimer: false,
+        question: "6. State True or False: In plt.plot(), the x-axis, y-axis, marker, color, and linewidth are parameters you can use.",
         options: [
-          { 
-            text: "We create two files storing the list of student names and the facial coordinates/encodings (details) of their faces", 
-            isCorrect: true, 
-            exp: "Correct! Training saves two files: one mapping the names of the individuals and another containing their extracted facial feature coordinates/encodings." 
-          },
-          { 
-            text: "We manually type every student's roll number into an Excel sheet during live camera detection", 
-            isCorrect: false, 
-            exp: "Incorrect! The AI automates attendance by matching live faces against saved facial encodings and names files." 
-          },
-          { 
-            text: "We delete all camera frames and only keep audio recordings of students' voices", 
-            isCorrect: false, 
-            exp: "Incorrect! Face recognition relies on visual facial coordinates/encodings, not voice recordings." 
-          },
-          { 
-            text: "We convert all student names into random float numbers between 0 and 1", 
-            isCorrect: false, 
-            exp: "Incorrect! Names are stored directly in a names list/file paired with the exact facial coordinate data." 
-          }
+          { text: "True", isCorrect: true, exp: "Correct! plt.plot(x, y, marker='o', color='blue', linewidth=2) uses all of these parameters." },
+          { text: "False", isCorrect: false, exp: "Incorrect! All five (x-axis, y-axis, marker, color, and linewidth) are valid parameters of plt.plot()." }
         ]
       },
       {
         id: 7,
-        section: "Part 2: Python AI Systems 🤖",
-        type: "COMPUTER VISION: HAND GESTURES",
-        question: "7. When making a character move on screen using hand gestures, which library do we use and how many landmark points does its hand tracker detect?",
-        isCodeOptions: false,
+        section: "Matplotlib 📈",
+        type: "SINGLE CHOICE",
+        hasTimer: false,
+        question: "7. To save the graph as an image file, which Matplotlib function do we use?",
+        isCodeOptions: true,
         options: [
-          { 
-            text: "MediaPipe library, which tracks 21 hand landmark points", 
-            isCorrect: true, 
-            exp: "Correct! Google's MediaPipe Hands solution detects 21 3D hand-knuckle and fingertip landmark coordinates to track gestures!" 
-          },
-          { 
-            text: "Turtle library, which tracks 5 hand points", 
-            isCorrect: false, 
-            exp: "Incorrect! Turtle is a drawing library and does not perform AI hand tracking." 
-          },
-          { 
-            text: "MediaPipe library, which tracks 68 hand landmark points", 
-            isCorrect: false, 
-            exp: "Incorrect! 68 landmarks is typically used for facial landmarks (like dlib), whereas MediaPipe Hands tracks 21 points per hand." 
-          },
-          { 
-            text: "Pygame Zero library, which tracks 10 finger points natively", 
-            isCorrect: false, 
-            exp: "Incorrect! Pygame Zero handles game graphics/input, while MediaPipe provides the 21-point hand tracking." 
-          }
+          { text: "plt.savefig()", isCorrect: true, exp: "Correct! plt.savefig('graph.png') saves your plotted chart as an image file." },
+          { text: "plt.save()", isCorrect: false, exp: "Incorrect! Matplotlib uses savefig(), not save()." },
+          { text: "plt.export()", isCorrect: false, exp: "Incorrect! There is no plt.export() function." },
+          { text: "plt.download()", isCorrect: false, exp: "Incorrect! Use plt.savefig() to save the figure." }
         ]
       },
       {
         id: 8,
-        section: "Part 2: Python AI Systems 🤖",
-        type: "VOICE-CONTROLLED HOME AUTOMATION",
-        question: "8. If you want to build a voice-controlled home automation system in Python that captures microphone audio and performs offline speech recognition, which libraries are used?",
-        isCodeOptions: false,
+        section: "Matplotlib 📈",
+        type: "SINGLE CHOICE",
+        hasTimer: false,
+        question: "8. To display the graph on the screen, which Matplotlib function do we use?",
+        isCodeOptions: true,
         options: [
-          { 
-            text: "Vosk and sounddevice", 
-            isCorrect: true, 
-            exp: "Correct! 'sounddevice' captures live microphone audio input, and 'Vosk' performs fast offline speech-to-text recognition to trigger home automation commands!" 
-          },
-          { 
-            text: "turtle and random", 
-            isCorrect: false, 
-            exp: "Incorrect! 'turtle' draws shapes and 'random' generates numbers—neither records audio or recognizes speech." 
-          },
-          { 
-            text: "math and datetime", 
-            isCorrect: false, 
-            exp: "Incorrect! 'math' and 'datetime' handle calculations and dates, not microphone capture or speech recognition." 
-          },
-          { 
-            text: "pgzrun and time", 
-            isCorrect: false, 
-            exp: "Incorrect! 'pgzrun' runs Pygame Zero games rather than microphone recording and voice recognition." 
-          }
+          { text: "plt.show()", isCorrect: true, exp: "Correct! plt.show() renders and opens the graph window on your screen." },
+          { text: "plt.display()", isCorrect: false, exp: "Incorrect! Matplotlib uses plt.show() to display the plot." },
+          { text: "plt.open()", isCorrect: false, exp: "Incorrect! There is no plt.open() function in Matplotlib." },
+          { text: "plt.print()", isCorrect: false, exp: "Incorrect! print() writes text to the console; plt.show() displays the graph." }
         ]
       },
       {
         id: 9,
-        section: "Part 2: Python AI Systems 🤖",
-        type: "FACE DETECTION VS FACE RECOGNITION",
-        question: "9. In a Smart Attendance System, if a Haar Cascade model can already detect faces, why do we still need to train our model separately?",
-        isCodeOptions: false,
+        section: "Matplotlib 📈",
+        type: "SINGLE CHOICE",
+        hasTimer: false,
+        question: "9. If I want my graph markers to look like the shape shown below, what is the marker name?",
+        visualHtml: `
+          <div class="flex justify-center items-center my-4">
+            <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl px-8 py-4 inline-flex flex-col items-center gap-2 shadow-sm">
+              <svg width="84" height="84" viewBox="0 0 84 84" aria-label="Diamond marker preview">
+                <polygon points="42,8 76,42 42,76 8,42" fill="#3b82f6" stroke="#1e3a8a" stroke-width="4" />
+              </svg>
+           
+            </div>
+          </div>
+        `,
+        isCodeOptions: true,
         options: [
-          { 
-            text: "Haar Cascade detects ANY human face generically, whereas separate training lets the module identify and show data specifically for our registered set of faces", 
-            isCorrect: true, 
-            exp: "Correct! Haar Cascade only finds where a face is located; training on our custom dataset allows the system to recognize WHO that specific person is and pull their details!" 
-          },
-          { 
-            text: "Haar Cascade can only detect faces on Tuesdays unless trained again", 
-            isCorrect: false, 
-            exp: "Incorrect! Haar Cascade works anytime, it just cannot distinguish between different individuals without training." 
-          },
-          { 
-            text: "Haar Cascade only detects animals and objects, never human faces", 
-            isCorrect: false, 
-            exp: "Incorrect! Frontal face Haar Cascades are specifically built to detect human faces." 
-          },
-          { 
-            text: "Training deletes the Haar Cascade file to save hard drive space", 
-            isCorrect: false, 
-            exp: "Incorrect! Both work together: Haar Cascade locates the face, and the trained model identifies the person." 
-          }
+          { text: "'D'", isCorrect: true, exp: "Correct! Capital 'D' creates a diamond-shaped marker in Matplotlib." },
+          { text: "'o'", isCorrect: false, exp: "Incorrect! 'o' creates a circle marker, not a diamond." },
+          { text: "'s'", isCorrect: false, exp: "Incorrect! 's' creates a square marker." },
+          { text: "'*'", isCorrect: false, exp: "Incorrect! '*' creates a star marker." }
         ]
       },
       {
         id: 10,
-        section: "Part 2: Python AI Systems 🤖",
-        type: "AI CONCEPTS: WASTE SORTER SYSTEM",
-        question: "10. While building an intelligent Waste Sorter System that classifies items into categories like plastic, paper, or organic waste, what core AI concept did we use?",
-        isCodeOptions: false,
+        section: "Matplotlib 📈",
+        type: "SINGLE CHOICE",
+        hasTimer: false,
+        question: "10. In plt.grid(alpha=0.5), what does the alpha value tell you?",
         options: [
-          { 
-            text: "Machine Learning (Image Classification)", 
-            isCorrect: true, 
-            exp: "Correct! By feeding labeled examples of different waste types into a model so it learns patterns and classifies new waste items, we used Machine Learning!" 
-          },
-          { 
-            text: "Hardcoded If-Else Statements Only", 
-            isCorrect: false, 
-            exp: "Incorrect! You cannot write manual if-else rules for every pixel of waste; Machine Learning learns visual patterns from training data." 
-          },
-          { 
-            text: "Blockchain Cryptography", 
-            isCorrect: false, 
-            exp: "Incorrect! Blockchain is used for secure ledgers, not visual waste classification." 
-          },
-          { 
-            text: "Manual Database Entry", 
-            isCorrect: false, 
-            exp: "Incorrect! Manual entry requires a human typing every item, whereas Machine Learning automates recognition." 
-          }
+          { text: "The transparency of the grid", isCorrect: true, exp: "Correct! 'alpha' controls how transparent or solid the grid lines look (0 is invisible, 1 is fully solid)." },
+          { text: "The thickness of the graph border", isCorrect: false, exp: "Incorrect! Line thickness is controlled by 'linewidth', not 'alpha'." },
+          { text: "The font size of the title", isCorrect: false, exp: "Incorrect! Font size is controlled by 'fontsize'." },
+          { text: "The number of points on the x-axis", isCorrect: false, exp: "Incorrect! 'alpha' only adjusts transparency." }
         ]
       }
     ];
 
-    // --- STATE VARIABLES ---
     let currentQIndex = 0;
     let score = 0;
-    let timerSeconds = 30;
+    let timerSeconds = TIMER_LIMIT;
     let timerInterval = null;
     let answeredCurrent = false;
+    let selectedIndices = new Set();
     let currentOptions = [];
     let userHistory = [];
 
-    // --- NEURAL NETWORK CANVAS ANIMATION ---
-    const canvas = document.getElementById('aiCanvas');
+    // --- CANVAS ANIMATION ---
+    const canvas = document.getElementById('bgCanvas');
     const ctx = canvas.getContext('2d');
-    let nodes = [];
+    const floaters = [];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -688,95 +503,111 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    class NeuralNode {
+    const shapeColors = ['#f43f5e', '#3b82f6', '#10b981', '#a855f7', '#f97316', '#06b6d4'];
+
+    class FloatingShape {
       constructor() {
-        this.x = Math.random() * canvas.width;
+        this.reset();
         this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.8;
-        this.vy = (Math.random() - 0.5) * 0.8;
-        this.radius = Math.random() * 2.5 + 1.5;
       }
-
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = -40;
+        this.size = Math.random() * 18 + 16;
+        this.speedY = Math.random() * 1.3 + 0.6;
+        this.speedRot = (Math.random() - 0.5) * 0.03;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.color = shapeColors[Math.floor(Math.random() * shapeColors.length)];
+        this.kind = Math.floor(Math.random() * 2);
+      }
       update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        this.y += this.speedY;
+        this.rotation += this.speedRot;
+        if (this.y > canvas.height + 50) this.reset();
       }
-
       draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(56, 189, 248, 0.5)';
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < 45; i++) {
-      nodes.push(new NeuralNode());
-    }
-
-    function animateAI() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (let i = 0; i < nodes.length; i++) {
-        nodes[i].update();
-        nodes[i].draw();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.moveTo(nodes[i].x, nodes[i].y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.18 * (1 - dist / 130)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = 0.5;
+        const s = this.size;
+        if (this.kind === 0) {
+          ctx.beginPath();
+          ctx.moveTo(0, -s/2);
+          ctx.lineTo(s/2, 0);
+          ctx.lineTo(0, s/2);
+          ctx.lineTo(-s/2, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.fillRect(-s/2, -s/2, s, s);
         }
+        ctx.restore();
       }
-
-      requestAnimationFrame(animateAI);
     }
-    animateAI();
 
-    // --- QUIZ ENGINE FUNCTIONS ---
+    for (let i = 0; i < 28; i++) floaters.push(new FloatingShape());
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      floaters.forEach(f => { f.update(); f.draw(); });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
 
+    // --- QUIZ LOGIC ---
     function loadQuestion() {
       answeredCurrent = false;
+      selectedIndices.clear();
       clearInterval(timerInterval);
-      timerSeconds = 30;
-      updateTimerDisplay();
 
       const q = questionsData[currentQIndex];
-
       document.getElementById('sectionBadge').innerText = q.section;
       document.getElementById('qCounter').innerText = `Q ${currentQIndex + 1} / 10`;
-      
-      const progressPercent = ((currentQIndex) / 10) * 100;
-      document.getElementById('progressBar').style.width = `${progressPercent}%`;
+      document.getElementById('progressBar').style.width = `${(currentQIndex / 10) * 100}%`;
 
-      document.getElementById('qTypeBadge').innerText = q.type;
-      document.getElementById('questionText').innerText = q.question;
-
-      // Code Container
-      const codeContainer = document.getElementById('codeContainer');
-      if (q.code) {
-        codeContainer.innerHTML = `<pre class="code-box"><code>${escapeHTML(q.code)}</code></pre>`;
+      const timerBadge = document.getElementById('timerBadge');
+      if (q.hasTimer) {
+        timerBadge.style.display = 'inline-flex';
+        timerSeconds = TIMER_LIMIT;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            handleTimeOut();
+          }
+        }, 1000);
       } else {
-        codeContainer.innerHTML = '';
+        timerBadge.style.display = 'none';
       }
 
-      // Shuffle options dynamically at runtime
-      currentOptions = [...q.options].sort(() => Math.random() - 0.5);
+      const qTypeBadge = document.getElementById('qTypeBadge');
+      const instructionText = document.getElementById('instructionText');
+      const multiSubmitContainer = document.getElementById('multiSubmitContainer');
+      document.getElementById('submitMultiBtn').disabled = false;
+
+      if (q.type === 'MULTI_SELECT') {
+        qTypeBadge.innerText = '☑️ MULTI-SELECT QUESTION';
+        instructionText.innerText = 'Click on all correct choices, then press "Submit Selections":';
+        multiSubmitContainer.style.display = 'flex';
+      } else if (q.type === 'TRUE_FALSE') {
+        qTypeBadge.innerText = '⚡ TRUE OR FALSE';
+        instructionText.innerText = 'Select True or False:';
+        multiSubmitContainer.style.display = 'none';
+      } else {
+        qTypeBadge.innerText = '💡 MULTIPLE CHOICE';
+        instructionText.innerText = 'Select the one correct answer:';
+        multiSubmitContainer.style.display = 'none';
+      }
+
+      document.getElementById('questionText').innerText = q.question;
+      document.getElementById('visualContainer').innerHTML = q.visualHtml || '';
 
       const optionsGrid = document.getElementById('optionsGrid');
       optionsGrid.innerHTML = '';
-      optionsGrid.className = q.isCodeOptions ? 'options-grid-2x2' : 'options-grid-1col';
+      currentOptions = q.type === 'TRUE_FALSE' ? [...q.options] : shuffleArray(q.options);
 
       currentOptions.forEach((opt, idx) => {
         const itemWrapper = document.createElement('div');
@@ -786,7 +617,7 @@
         btn.className = q.isCodeOptions ? 'option-btn code-option' : 'option-btn';
         btn.id = `optBtn_${idx}`;
         btn.innerHTML = `<span>${escapeHTML(opt.text)}</span> <span class="status-icon" id="status_${idx}"></span>`;
-        btn.onclick = () => evaluateAnswer(idx);
+        btn.onclick = () => handleOptionClick(idx);
 
         const expDiv = document.createElement('div');
         expDiv.className = 'btn-explanation';
@@ -798,16 +629,6 @@
       });
 
       document.getElementById('nextBtn').style.display = 'none';
-
-      // 30-Second Timer
-      timerInterval = setInterval(() => {
-        timerSeconds--;
-        updateTimerDisplay();
-        if (timerSeconds <= 0) {
-          clearInterval(timerInterval);
-          handleTimeOut();
-        }
-      }, 1000);
     }
 
     function updateTimerDisplay() {
@@ -816,20 +637,37 @@
       if (timerSeconds <= 8) {
         badge.style.backgroundColor = '#fee2e2';
         badge.style.color = '#dc2626';
+        badge.style.borderColor = '#ef4444';
       } else {
-        badge.style.backgroundColor = '#e0f2fe';
-        badge.style.color = '#0369a1';
+        badge.style.backgroundColor = '#fef3c7';
+        badge.style.color = '#b45309';
+        badge.style.borderColor = '#f59e0b';
       }
     }
 
-    function evaluateAnswer(selectedIndex) {
+    function handleOptionClick(index) {
       if (answeredCurrent) return;
+      const q = questionsData[currentQIndex];
+      if (q.type === 'MULTI_SELECT') {
+        const btn = document.getElementById(`optBtn_${index}`);
+        if (selectedIndices.has(index)) {
+          selectedIndices.delete(index);
+          btn.classList.remove('selected');
+        } else {
+          selectedIndices.add(index);
+          btn.classList.add('selected');
+        }
+      } else {
+        evaluateSingleChoice(index);
+      }
+    }
+
+    function evaluateSingleChoice(selectedIndex) {
       answeredCurrent = true;
       clearInterval(timerInterval);
-
       const q = questionsData[currentQIndex];
       const selectedOpt = currentOptions[selectedIndex];
-      const correctOpt = currentOptions.find(o => o.isCorrect);
+      const correctOpts = currentOptions.filter(o => o.isCorrect);
 
       currentOptions.forEach((_, i) => {
         const btn = document.getElementById(`optBtn_${i}`);
@@ -837,26 +675,20 @@
       });
 
       const isCorrect = selectedOpt.isCorrect;
-
-      if (isCorrect) {
-        score++;
-      }
+      if (isCorrect) score++;
 
       userHistory.push({
         question: q.question,
-        section: q.section,
-        isCorrect: isCorrect,
+        isCorrect,
         userAnswer: selectedOpt.text,
-        correctAnswer: correctOpt.text,
-        explanation: correctOpt.exp
+        correctAnswer: correctOpts.map(o => o.text).join(", "),
+        note: correctOpts[0].exp
       });
 
-      // Reveal inline explanations underneath selected and correct buttons
       currentOptions.forEach((opt, i) => {
         const btn = document.getElementById(`optBtn_${i}`);
         const statusSpan = document.getElementById(`status_${i}`);
         const expDiv = document.getElementById(`expDiv_${i}`);
-
         if (i === selectedIndex) {
           if (opt.isCorrect) {
             btn.classList.add('correct');
@@ -867,7 +699,7 @@
             btn.classList.add('incorrect');
             statusSpan.innerText = '❌';
             expDiv.className = 'btn-explanation incorrect-exp';
-            expDiv.innerHTML = `<strong>❌ Why this is incorrect:</strong> ${opt.exp}`;
+            expDiv.innerHTML = `<strong>❌ Why this is wrong:</strong> ${opt.exp}`;
           }
           expDiv.style.display = 'block';
         } else if (opt.isCorrect) {
@@ -882,19 +714,79 @@
       document.getElementById('nextBtn').style.display = 'inline-flex';
     }
 
+    function submitMultiAnswer() {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      clearInterval(timerInterval);
+      const q = questionsData[currentQIndex];
+
+      currentOptions.forEach((_, i) => {
+        const btn = document.getElementById(`optBtn_${i}`);
+        if (btn) btn.disabled = true;
+      });
+      document.getElementById('submitMultiBtn').disabled = true;
+
+      let allCorrect = true;
+      const userSelectedTexts = [];
+      const correctTexts = [];
+
+      currentOptions.forEach((opt, idx) => {
+        const isSelected = selectedIndices.has(idx);
+        const btn = document.getElementById(`optBtn_${idx}`);
+        const statusSpan = document.getElementById(`status_${idx}`);
+        const expDiv = document.getElementById(`expDiv_${idx}`);
+
+        if (opt.isCorrect) correctTexts.push(opt.text);
+        if (isSelected) userSelectedTexts.push(opt.text);
+
+        if (opt.isCorrect && isSelected) {
+          btn.classList.add('correct');
+          statusSpan.innerText = '✅';
+          expDiv.className = 'btn-explanation correct-exp';
+          expDiv.innerHTML = `<strong>✅ Correct Selection:</strong> ${opt.exp}`;
+          expDiv.style.display = 'block';
+        } else if (opt.isCorrect && !isSelected) {
+          allCorrect = false;
+          btn.classList.add('missed');
+          statusSpan.innerText = '⚠️ Missed Choice';
+          expDiv.className = 'btn-explanation missed-exp';
+          expDiv.innerHTML = `<strong>⚠️ Missed Option:</strong> ${opt.exp}`;
+          expDiv.style.display = 'block';
+        } else if (!opt.isCorrect && isSelected) {
+          allCorrect = false;
+          btn.classList.add('incorrect');
+          statusSpan.innerText = '❌ Incorrect';
+          expDiv.className = 'btn-explanation incorrect-exp';
+          expDiv.innerHTML = `<strong>❌ Incorrect Selection:</strong> ${opt.exp}`;
+          expDiv.style.display = 'block';
+        }
+      });
+
+      if (allCorrect) score++;
+
+      userHistory.push({
+        question: q.question,
+        isCorrect: allCorrect,
+        userAnswer: userSelectedTexts.length ? userSelectedTexts.join(", ") : "None selected",
+        correctAnswer: correctTexts.join(", "),
+        note: `Valid options: ${correctTexts.join(", ")}`
+      });
+
+      document.getElementById('multiSubmitContainer').style.display = 'none';
+      document.getElementById('nextBtn').style.display = 'inline-flex';
+    }
+
     function handleTimeOut() {
       if (answeredCurrent) return;
       answeredCurrent = true;
-
       const q = questionsData[currentQIndex];
-      const correctOpt = currentOptions.find(o => o.isCorrect);
+      const correctOpts = currentOptions.filter(o => o.isCorrect);
 
       currentOptions.forEach((opt, i) => {
         const btn = document.getElementById(`optBtn_${i}`);
         const statusSpan = document.getElementById(`status_${i}`);
         const expDiv = document.getElementById(`expDiv_${i}`);
         if (btn) btn.disabled = true;
-
         if (opt.isCorrect) {
           btn.classList.add('correct');
           statusSpan.innerText = '⏰ Time Up - Correct';
@@ -906,13 +798,13 @@
 
       userHistory.push({
         question: q.question,
-        section: q.section,
         isCorrect: false,
-        userAnswer: "⏰ Time Expired (0 Marks)",
-        correctAnswer: correctOpt.text,
-        explanation: correctOpt.exp
+        userAnswer: "⏰ Time Expired",
+        correctAnswer: correctOpts.map(o => o.text).join(", "),
+        note: correctOpts[0].exp
       });
 
+      document.getElementById('multiSubmitContainer').style.display = 'none';
       document.getElementById('nextBtn').style.display = 'inline-flex';
     }
 
@@ -929,61 +821,43 @@
       document.getElementById('questionContainer').style.display = 'none';
       document.getElementById('quizHeader').style.display = 'none';
       document.getElementById('progressBarBg').style.display = 'none';
+      document.getElementById('multiSubmitContainer').style.display = 'none';
       document.getElementById('controlsContainer').style.display = 'none';
 
-      const resultScreen = document.getElementById('resultScreen');
-      resultScreen.style.display = 'block';
-
-      const totalQuestions = questionsData.length;
-      const needsReviewCount = totalQuestions - score;
-      const percentage = Math.round((score / totalQuestions) * 100);
-
-      // Update Report Card Marks & Stats
-      document.getElementById('statMarks').innerText = `${score} / ${totalQuestions}`;
+      document.getElementById('resultScreen').style.display = 'block';
+      document.getElementById('finalScore').innerText = `${score} / 10`;
+      const needsReview = 10 - score;
       document.getElementById('statCorrect').innerText = score;
-      document.getElementById('statReview').innerText = needsReviewCount;
+      document.getElementById('statReview').innerText = needsReview;
 
-      // Tutor Remarks Note
-      let remark = "";
-      if (score >= 9) {
-        remark = "Outstanding performance! You demonstrated strong command over Python control flow, functions, and real-world AI pipelines like MediaPipe and Machine Learning.";
-      } else if (score >= 7) {
-        remark = "Great job! You have a solid grasp of Python syntax and AI project architecture. Review the few marked items below to achieve 100% mastery.";
-      } else if (score >= 5) {
-        remark = "Good effort! Focus carefully on loop indentation, return vs. print, and how AI models store training encodings. Check the review report below.";
-      } else {
-        remark = "Keep practicing! Read through each question's explanation in your report card below and retake the quiz to strengthen your Python & AI foundations.";
-      }
+      let summaryMsg = "";
+      if (score >= 9) summaryMsg = "🌟 Outstanding! You know your Data Analytics and Matplotlib!";
+      else if (score >= 7) summaryMsg = "🚀 Great job! You have a strong grasp of plotting and data types!";
+      else if (score >= 5) summaryMsg = "👍 Good effort! Review the notes below to lock in the details.";
+      else summaryMsg = "💪 Great start! Read the review list below and give it another try!";
+      document.getElementById('scoreSummary').innerText = summaryMsg;
 
-      const noteHtml = `
-        <strong>Student Report Remarks (${percentage}%):</strong><br><br>
-        You scored <strong>${score} out of ${totalQuestions} marks</strong> (${score} answered correctly, ${needsReviewCount} marked for review).<br><br>
-        ${remark}<br><br>
-        Keep building innovative Python & AI projects!<br>
-        <em>~ Your Python & AI Mentor ✍️🤖</em>
+      document.getElementById('handwrittenNoteText').innerHTML = `
+        Dear Student,<br><br>
+        Wonderful job completing your <strong>Data Analytics &amp; Matplotlib Revision</strong>!<br><br>
+        You got <strong>${score} out of 10</strong> correct, with <strong>${needsReview}</strong> question${needsReview === 1 ? '' : 's'} to review.<br><br>
+        Keep practicing your markers (<em>'o', 's', 'D', '*'</em>), line styles, and graph commands like <em>plt.savefig()</em> and <em>plt.show()</em>.<br><br>
+        Warm regards,<br>
+        <strong>~ Tutor Priyadarshini ✍️📊</strong>
       `;
-      document.getElementById('handwrittenNoteText').innerHTML = noteHtml;
 
-      // Render Consolidated Report Card Breakdown
       const reviewList = document.getElementById('reviewList');
       reviewList.innerHTML = '';
-
-      userHistory.forEach((item) => {
+      userHistory.forEach(item => {
         const card = document.createElement('div');
-        card.className = item.isCorrect 
-          ? 'p-4 rounded-xl bg-green-50 border-2 border-green-300' 
-          : 'p-4 rounded-xl bg-rose-50 border-2 border-rose-300';
-        
-        const statusBadge = item.isCorrect
-          ? `<span class="inline-block bg-green-200 text-green-900 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">✅ Answered Correctly (1 / 1 Mark)</span>`
-          : `<span class="inline-block bg-rose-200 text-rose-900 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">⚠️ Needs Review (0 / 1 Mark)</span>`;
-
+        card.className = item.isCorrect
+          ? 'p-4 rounded-xl bg-green-50 border-2 border-green-300'
+          : 'p-4 rounded-xl bg-red-50 border-2 border-red-300';
         card.innerHTML = `
-          <div>${statusBadge}</div>
-          <div class="font-bold text-slate-900 text-sm mb-1.5">${escapeHTML(item.question)}</div>
-          <div class="text-xs text-slate-700 mb-1"><strong>Your Answer:</strong> <pre class="inline font-mono bg-white/70 px-1.5 py-0.5 rounded">${escapeHTML(item.userAnswer)}</pre></div>
-          ${!item.isCorrect ? `<div class="text-xs text-green-900 font-semibold mb-1"><strong>Correct Answer:</strong> <pre class="inline font-mono bg-green-100 px-1.5 py-0.5 rounded">${escapeHTML(item.correctAnswer)}</pre></div>` : ''}
-          <div class="text-xs text-slate-600 mt-1.5 pt-1.5 border-t border-slate-200">${item.explanation}</div>
+          <div class="font-bold text-slate-900 text-sm mb-1">${item.isCorrect ? '✅' : '❌'} ${escapeHTML(item.question)}</div>
+          <div class="text-xs text-slate-700"><strong>Your Answer:</strong> ${escapeHTML(item.userAnswer)}</div>
+          <div class="text-xs text-green-800 mt-1"><strong>Correct Answer:</strong> ${escapeHTML(item.correctAnswer)}</div>
+          <div class="text-xs text-slate-600 mt-1"><em>${escapeHTML(item.note)}</em></div>
         `;
         reviewList.appendChild(card);
       });
@@ -995,6 +869,7 @@
       document.getElementById('quizHeader').style.display = 'none';
       document.getElementById('progressBarBg').style.display = 'none';
       document.getElementById('questionContainer').style.display = 'none';
+      document.getElementById('multiSubmitContainer').style.display = 'none';
       document.getElementById('controlsContainer').style.display = 'none';
       document.getElementById('resultScreen').style.display = 'none';
     }
@@ -1016,7 +891,15 @@
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    // Initialize home view on load
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     showHomeScreen();
   </script>
 </body>
