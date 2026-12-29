@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Python Revision - Pandas & Matplotlib</title>
+  <title>Python Revision - Data Analytics (Set 2)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,7 +104,7 @@
     }
     .option-btn.code-option {
       font-family: 'Fira Code', monospace;
-      font-size: 0.93rem;
+      font-size: 0.95rem;
       white-space: pre-wrap;
     }
     .option-btn:hover:not(:disabled) {
@@ -237,7 +237,7 @@
       <!-- Home Screen -->
       <div class="text-center py-8" id="homeScreen">
         <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Python Revision</h1>
-      
+       
         <button class="btn-action text-xl px-12 py-4" onclick="startQuiz()">
           🚀 Start Quiz
         </button>
@@ -281,7 +281,7 @@
       <div class="text-center py-4" id="resultScreen" style="display: none;">
         <h2 class="text-3xl font-bold text-slate-900 mb-2">🎉 Quiz Completed! 🎉</h2>
         <div class="text-5xl font-extrabold text-amber-600 my-4" id="finalScore">0 / 10</div>
-        <p class="text-lg text-slate-600 mb-4" id="scoreSummary">Great job finishing your Pandas &amp; Matplotlib revision!</p>
+        <p class="text-lg text-slate-600 mb-4" id="scoreSummary">Awesome job finishing your Data Analytics &amp; Matplotlib revision!</p>
 
         <!-- Stats Recap -->
         <div class="grid grid-cols-2 gap-3 my-4 max-w-md mx-auto">
@@ -319,171 +319,148 @@
     const TIMER_LIMIT = 30;
 
     const questionsData = [
-      // --- 5 PANDAS & MATPLOTLIB QUESTIONS (NOW Q1 - Q5) ---
       {
         id: 1,
-        section: "Pandas & CSV 🐼",
+        section: "Data Analytics 📊",
         type: "SINGLE CHOICE",
-        hasTimer: true,
-        question: "1. Which Python library helps you import and read CSV files?",
+        question: "1. What type of data stores values like Monday, Tuesday, Wednesday or 8:00 p.m., 9:00 p.m., 10:00 p.m.?",
         options: [
-          { text: "pandas", isCorrect: true, exp: "Correct! Pandas is the go-to Python library for importing, reading, and working with CSV files using pd.read_csv()." },
-          { text: "random", isCorrect: false, exp: "Incorrect! 'random' generates random numbers, not CSV tables." },
-          { text: "turtle", isCorrect: false, exp: "Incorrect! 'turtle' is used for drawing shapes on screen." },
-          { text: "time", isCorrect: false, exp: "Incorrect! 'time' handles delays and timestamps." }
+          { text: "Time series data", isCorrect: true, exp: "Correct! Time series data records values in order over days, dates, or specific times." },
+          { text: "Categorical data", isCorrect: false, exp: "Incorrect! Categorical data groups labels like colors or houses without a time sequence." },
+          { text: "Boolean data", isCorrect: false, exp: "Incorrect! Boolean data only holds True or False." },
+          { text: "Ordinal data", isCorrect: false, exp: "Incorrect! Ordinal data represents rankings (like 1st, 2nd, 3rd), not timestamps." }
         ]
       },
       {
         id: 2,
-        section: "Pandas & CSV 🐼",
+        section: "Matplotlib 📈",
         type: "SINGLE CHOICE",
-        hasTimer: true,
-        question: "2. The table below is saved as 'savings.csv'. How does Pandas read the 'month' and 'savings' columns after loading it into a variable called data?",
+        question: "2. If I want a grid on my graph to look like  below, what should the linestyle be?",
         visualHtml: `
-          <div class="my-4 overflow-x-auto flex justify-center">
-            <table class="border-collapse border-2 border-slate-400 rounded-xl overflow-hidden text-sm shadow-sm bg-white w-full max-w-xs">
-              <thead class="bg-amber-100 text-amber-900">
-                <tr>
-                  <th class="border-2 border-slate-300 px-4 py-2 text-left">month</th>
-                  <th class="border-2 border-slate-300 px-4 py-2 text-left">savings</th>
-                </tr>
-              </thead>
-              <tbody class="text-slate-700 font-medium">
-                <tr>
-                  <td class="border border-slate-300 px-4 py-1.5">Jan</td>
-                  <td class="border border-slate-300 px-4 py-1.5">500</td>
-                </tr>
-                <tr class="bg-slate-50">
-                  <td class="border border-slate-300 px-4 py-1.5">Feb</td>
-                  <td class="border border-slate-300 px-4 py-1.5">750</td>
-                </tr>
-                <tr>
-                  <td class="border border-slate-300 px-4 py-1.5">Mar</td>
-                  <td class="border border-slate-300 px-4 py-1.5">900</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="text-center text-xs font-mono text-slate-600 mb-3 bg-slate-100 rounded-lg py-1.5 px-3 max-w-xs mx-auto border border-slate-200">
-            data = pd.read_csv("savings.csv")
+          <div class="flex justify-center items-center my-4">
+            <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-4 inline-flex flex-col items-center gap-2 shadow-sm">
+              <svg width="280" height="120" viewBox="0 0 280 120" aria-label="Dash-dot grid preview">
+                <rect x="20" y="10" width="240" height="95" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <line x1="20" y1="34" x2="260" y2="34" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10,5,2,5" />
+                <line x1="20" y1="58" x2="260" y2="58" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10,5,2,5" />
+                <line x1="20" y1="82" x2="260" y2="82" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10,5,2,5" />
+                <line x1="68" y1="10" x2="68" y2="105" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10,5,2,5" />
+                <line x1="116" y1="10" x2="116" y2="105" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10,5,2,5" />
+                <line x1="164" y1="10" x2="164" y2="105" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10,5,2,5" />
+                <line x1="212" y1="10" x2="212" y2="105" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10,5,2,5" />
+              </svg>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Sample Grid Pattern</span>
+            </div>
           </div>
         `,
-        isCodeOptions: true,
         options: [
-          { text: "data['month'] and data['savings']", isCorrect: true, exp: "Correct! Once loaded with pd.read_csv('savings.csv'), you access the columns using data['month'] and data['savings']." },
-          { text: "savings.csv['month'] and savings.csv['savings']", isCorrect: false, exp: "Incorrect! Use the DataFrame variable name 'data', not the filename." },
-          { text: "read['month'] and read['savings']", isCorrect: false, exp: "Incorrect! The loaded table is stored in 'data', so access it via data['month'] and data['savings']." },
-          { text: "data(month) and data(savings)", isCorrect: false, exp: "Incorrect! Pandas uses square brackets [] with column names in quotes, not parentheses ()." }
+          { text: "'-.'", isCorrect: true, exp: "Correct! The dash-dot line style ('-.') alternates between a dash and a dot." },
+          { text: "'-'", isCorrect: false, exp: "Incorrect! A solid line ('-') has no breaks or dots." },
+          { text: "'--'", isCorrect: false, exp: "Incorrect! Dashed ('--') only uses dashes with no dots." },
+          { text: "':'", isCorrect: false, exp: "Incorrect! Dotted (':') only uses dots with no dashes." }
         ]
       },
       {
         id: 3,
-        section: "Matplotlib 📈",
+        section: "Data Analytics 📊",
         type: "SINGLE CHOICE",
-        hasTimer: true,
-        question: "3. Which is the correct way to import Matplotlib for plotting graphs?",
-        isCodeOptions: true,
+        question: "3. What is the full form of CSV?",
         options: [
-          { text: "import matplotlib.pyplot as plt", isCorrect: true, exp: "Correct! 'import matplotlib.pyplot as plt' is the standard way to import Matplotlib's plotting module with the shortcut 'plt'." },
-          { text: "import matplotlib as graph", isCorrect: false, exp: "Incorrect! We specifically import the 'pyplot' submodule using matplotlib.pyplot." },
-          { text: "from plt import matplotlib", isCorrect: false, exp: "Incorrect! 'plt' is an alias we create, not a library name." },
-          { text: "import pyplot.matplotlib as plt", isCorrect: false, exp: "Incorrect! The order is reversed; it must be matplotlib.pyplot." }
+          { text: "Comma Separated Values", isCorrect: true, exp: "Correct! CSV stands for Comma Separated Values, a common plain-text table format." },
+          { text: "Column Style Variables", isCorrect: false, exp: "Incorrect! CSV stands for Comma Separated Values." },
+          { text: "Chart Sheet Viewer", isCorrect: false, exp: "Incorrect! CSV stands for Comma Separated Values." },
+          { text: "Calculated String Values", isCorrect: false, exp: "Incorrect! CSV stands for Comma Separated Values." }
         ]
       },
       {
         id: 4,
         section: "Matplotlib 📈",
         type: "SINGLE CHOICE",
-        hasTimer: true,
-        question: "4. If I want to save a figure as an image file, what function do I use?",
+        question: "4. Which of the following is the ODD (invalid) Matplotlib marker?",
         isCodeOptions: true,
         options: [
-          { text: "plt.savefig()", isCorrect: true, exp: "Correct! plt.savefig('my_graph.png') saves your figure as an image file." },
-          { text: "plt.save()", isCorrect: false, exp: "Incorrect! Matplotlib uses savefig(), not save()." },
-          { text: "plt.write()", isCorrect: false, exp: "Incorrect! There is no plt.write() function in Matplotlib." },
-          { text: "plt.export()", isCorrect: false, exp: "Incorrect! Use plt.savefig() to save the figure." }
+          { text: "'@'", isCorrect: true, exp: "Correct! '@' is NOT a valid Matplotlib marker. 's' (square), 'D' (diamond), and '+' (plus) are all valid markers." },
+          { text: "'s'", isCorrect: false, exp: "Incorrect! 's' is a valid Matplotlib marker that draws a square." },
+          { text: "'D'", isCorrect: false, exp: "Incorrect! 'D' is a valid Matplotlib marker that draws a diamond." },
+          { text: "'+'", isCorrect: false, exp: "Incorrect! '+' is a valid Matplotlib marker that draws a plus sign." }
         ]
       },
       {
         id: 5,
         section: "Matplotlib 📈",
-        type: "YES_NO",
-        hasTimer: true,
-        question: "5. Is it possible to draw two line graphs on the same graph sheet in Matplotlib?",
+        type: "SINGLE CHOICE",
+        question: "5. If the first parameter of plt.grid(False) is False, what does it mean?",
         options: [
-          { text: "Yes", isCorrect: true, exp: "Correct! Calling plt.plot() twice before plt.show() draws both line graphs on the exact same graph sheet!" },
-          { text: "No", isCorrect: false, exp: "Incorrect! You can easily plot multiple lines on the same graph sheet by calling plt.plot() more than once before plt.show()." }
+          { text: "The grid will not be shown on the graph", isCorrect: true, exp: "Correct! Passing False turns off (hides) the grid lines on the graph." },
+          { text: "The entire graph window is deleted", isCorrect: false, exp: "Incorrect! Your plotted line/bars stay visible—only the background grid is hidden." },
+          { text: "The grid lines become thick and solid", isCorrect: false, exp: "Incorrect! False hides the grid instead of thickening it." },
+          { text: "Only the y-axis grid lines appear", isCorrect: false, exp: "Incorrect! To show only y-axis lines, you use plt.grid(axis='y')." }
         ]
       },
-
-      // --- 5 DATA ANALYTICS & MATPLOTLIB QUESTIONS (NOW Q6 - Q10) ---
       {
         id: 6,
-        section: "Data Analytics 📊",
+        section: "Matplotlib 📈",
         type: "SINGLE CHOICE",
-        hasTimer: false,
-        question: "6. Which type of data has a clear and meaningful order and ranking?",
+        question: "6. What do plt.xlabel() and plt.ylabel() tell you on a graph?",
         options: [
-          { text: "Ordinal", isCorrect: true, exp: "Correct! Ordinal data has categories with a clear ranking or order (like 1st, 2nd, 3rd or Low, Medium, High)." },
-          { text: "Nominal", isCorrect: false, exp: "Incorrect! Nominal data has categories with no natural order or ranking." },
-          { text: "Boolean", isCorrect: false, exp: "Incorrect! Boolean only stores True or False values." },
-          { text: "Text String", isCorrect: false, exp: "Incorrect! A text string is a programming data type, not a statistical ranking type." }
+          { text: "They set the labels/titles for the x-axis and y-axis", isCorrect: true, exp: "Correct! plt.xlabel() labels the horizontal x-axis and plt.ylabel() labels the vertical y-axis." },
+          { text: "They change the color of the plotted line", isCorrect: false, exp: "Incorrect! Line color is set with the color= parameter inside plt.plot()." },
+          { text: "They save the graph as a PNG image", isCorrect: false, exp: "Incorrect! Saving uses plt.savefig()." },
+          { text: "They hide the axis numbers completely", isCorrect: false, exp: "Incorrect! xlabel and ylabel add descriptive text labels next to each axis." }
         ]
       },
       {
         id: 7,
-        section: "Data Analytics 📊",
+        section: "Matplotlib 📈",
         type: "SINGLE CHOICE",
-        hasTimer: false,
-        question: "7. A school has Red House, Blue House, Green House, and Yellow House. What type of data is this?",
+        question: "7. To draw a horizontal bar graph in Matplotlib, which command is used?",
+        isCodeOptions: true,
         options: [
-          { text: "Categorical data", isCorrect: true, exp: "Correct! House names group students into distinct categories with no numeric ranking." },
-          { text: "Ordinal data", isCorrect: false, exp: "Incorrect! There is no inherent order or rank between the house colors." },
-          { text: "Continuous numerical data", isCorrect: false, exp: "Incorrect! House names are labels, not measured numbers." },
-          { text: "Float data", isCorrect: false, exp: "Incorrect! Float is for decimal numbers." }
+          { text: "plt.barh()", isCorrect: true, exp: "Correct! plt.barh() draws horizontal bars (the 'h' stands for horizontal)." },
+          { text: "plt.bar()", isCorrect: false, exp: "Incorrect! plt.bar() draws vertical bars, not horizontal bars." },
+          { text: "plt.bar_horizontal()", isCorrect: false, exp: "Incorrect! Matplotlib shortens it to plt.barh()." },
+          { text: "plt.hbar()", isCorrect: false, exp: "Incorrect! The 'h' comes at the end: plt.barh()." }
         ]
       },
       {
         id: 8,
         section: "Matplotlib 📈",
-        type: "MULTI_SELECT",
-        hasTimer: false,
-        question: "8. Select ALL the correct Matplotlib markers from the options below:",
-        isCodeOptions: true,
+        type: "SINGLE CHOICE",
+        question: "8. In plt.grid(axis='both'), what does 'both' mean?",
         options: [
-          { text: "'o'", isCorrect: true, exp: "Correct! 'o' draws a circle marker." },
-          { text: "'s'", isCorrect: true, exp: "Correct! 's' draws a square marker." },
-          { text: "'D'", isCorrect: true, exp: "Correct! 'D' draws a diamond marker." },
-          { text: "'*'", isCorrect: true, exp: "Correct! '*' draws a star marker." },
-          { text: "'#'", isCorrect: false, exp: "Incorrect! '#' is not a valid Matplotlib marker." },
-          { text: "'@'", isCorrect: false, exp: "Incorrect! '@' is not a valid Matplotlib marker." }
+          { text: "Grid lines are drawn for both the x-axis and the y-axis", isCorrect: true, exp: "Correct! 'both' draws vertical and horizontal grid lines for both axes." },
+          { text: "Two different graphs are plotted on top of each other", isCorrect: false, exp: "Incorrect! 'both' only refers to the x-axis and y-axis grid lines." },
+          { text: "The graph is saved as both PNG and PDF", isCorrect: false, exp: "Incorrect! plt.grid() only controls grid lines, not file saving." },
+          { text: "The title appears at both the top and bottom", isCorrect: false, exp: "Incorrect! 'both' applies to the x-axis and y-axis grid lines." }
         ]
       },
       {
         id: 9,
         section: "Matplotlib 📈",
-        type: "SINGLE CHOICE",
-        hasTimer: false,
-        question: "9. To display the graph on the screen, which Matplotlib function do we use?",
+        type: "MULTI_SELECT",
+        question: "9. Select ALL the correct Matplotlib line styles from the options below:",
         isCodeOptions: true,
         options: [
-          { text: "plt.show()", isCorrect: true, exp: "Correct! plt.show() renders and opens the graph window on your screen." },
-          { text: "plt.display()", isCorrect: false, exp: "Incorrect! Matplotlib uses plt.show() to display the plot." },
-          { text: "plt.open()", isCorrect: false, exp: "Incorrect! There is no plt.open() function in Matplotlib." },
-          { text: "plt.print()", isCorrect: false, exp: "Incorrect! print() writes text to the console; plt.show() displays the graph." }
+          { text: "'--'", isCorrect: true, exp: "Correct! '--' creates a dashed line." },
+          { text: "'-'", isCorrect: true, exp: "Correct! '-' creates a solid line." },
+          { text: "':'", isCorrect: true, exp: "Correct! ':' creates a dotted line." },
+          { text: "'-.'", isCorrect: true, exp: "Correct! '-.' creates a dash-dot line." },
+          { text: "'=='", isCorrect: false, exp: "Incorrect! '==' is a comparison operator, not a line style." },
+          { text: "'//'", isCorrect: false, exp: "Incorrect! '//' is floor division, not a line style." },
+          { text: "'~~'", isCorrect: false, exp: "Incorrect! '~~' is not a valid Matplotlib line style." }
         ]
       },
       {
         id: 10,
         section: "Matplotlib 📈",
         type: "SINGLE CHOICE",
-        hasTimer: false,
-        question: "10. In plt.grid(alpha=0.5), what does the alpha value tell you?",
+        question: "10. Which command displays the finished graph on the screen?",
+        isCodeOptions: true,
         options: [
-          { text: "The transparency of the grid", isCorrect: true, exp: "Correct! 'alpha' controls how transparent or solid the grid lines look (0 is invisible, 1 is fully solid)." },
-          { text: "The thickness of the graph border", isCorrect: false, exp: "Incorrect! Line thickness is controlled by 'linewidth'." },
-          { text: "The font size of the title", isCorrect: false, exp: "Incorrect! Font size is controlled by 'fontsize'." },
-          { text: "The number of points on the x-axis", isCorrect: false, exp: "Incorrect! 'alpha' only adjusts transparency." }
+          { text: "plt.show()", isCorrect: true, exp: "Correct! plt.show() opens the window displaying your plotted graph." },
+          { text: "plt.display()", isCorrect: false, exp: "Incorrect! Matplotlib uses plt.show() to display graphs." },
+          { text: "plt.open()", isCorrect: false, exp: "Incorrect! There is no plt.open() function." },
+          { text: "plt.view()", isCorrect: false, exp: "Incorrect! Use plt.show() to view the graph." }
         ]
       }
     ];
@@ -572,22 +549,16 @@
       document.getElementById('qCounter').innerText = `Q ${currentQIndex + 1} / 10`;
       document.getElementById('progressBar').style.width = `${(currentQIndex / 10) * 100}%`;
 
-      const timerBadge = document.getElementById('timerBadge');
-      if (q.hasTimer) {
-        timerBadge.style.display = 'inline-flex';
-        timerSeconds = TIMER_LIMIT;
+      timerSeconds = TIMER_LIMIT;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timerSeconds--;
         updateTimerDisplay();
-        timerInterval = setInterval(() => {
-          timerSeconds--;
-          updateTimerDisplay();
-          if (timerSeconds <= 0) {
-            clearInterval(timerInterval);
-            handleTimeOut();
-          }
-        }, 1000);
-      } else {
-        timerBadge.style.display = 'none';
-      }
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          handleTimeOut();
+        }
+      }, 1000);
 
       const qTypeBadge = document.getElementById('qTypeBadge');
       const instructionText = document.getElementById('instructionText');
@@ -598,10 +569,6 @@
         qTypeBadge.innerText = '☑️ MULTI-SELECT QUESTION';
         instructionText.innerText = 'Click on all correct choices, then press "Submit Selections":';
         multiSubmitContainer.style.display = 'flex';
-      } else if (q.type === 'YES_NO') {
-        qTypeBadge.innerText = '⚡ YES OR NO';
-        instructionText.innerText = 'Select Yes or No:';
-        multiSubmitContainer.style.display = 'none';
       } else {
         qTypeBadge.innerText = '💡 MULTIPLE CHOICE';
         instructionText.innerText = 'Select the one correct answer:';
@@ -613,7 +580,7 @@
 
       const optionsGrid = document.getElementById('optionsGrid');
       optionsGrid.innerHTML = '';
-      currentOptions = q.type === 'YES_NO' ? [...q.options] : shuffleArray(q.options);
+      currentOptions = shuffleArray(q.options);
 
       currentOptions.forEach((opt, idx) => {
         const itemWrapper = document.createElement('div');
@@ -837,17 +804,17 @@
       document.getElementById('statReview').innerText = needsReview;
 
       let summaryMsg = "";
-      if (score >= 9) summaryMsg = "🌟 Outstanding! You know your Pandas and Matplotlib!";
-      else if (score >= 7) summaryMsg = "🚀 Great job! You have a strong grasp of CSV files and plotting!";
+      if (score >= 9) summaryMsg = "🌟 Outstanding! You know your Data Analytics and Matplotlib!";
+      else if (score >= 7) summaryMsg = "🚀 Great job! You have a strong grasp of plotting and grid styles!";
       else if (score >= 5) summaryMsg = "👍 Good effort! Review the notes below to lock in the details.";
       else summaryMsg = "💪 Great start! Read the review list below and give it another try!";
       document.getElementById('scoreSummary').innerText = summaryMsg;
 
       document.getElementById('handwrittenNoteText').innerHTML = `
         Dear Student,<br><br>
-        Wonderful job completing your <strong>Pandas &amp; Matplotlib Revision</strong>!<br><br>
+        Wonderful job completing your <strong>Data Analytics &amp; Matplotlib Revision</strong>!<br><br>
         You got <strong>${score} out of 10</strong> correct, with <strong>${needsReview}</strong> question${needsReview === 1 ? '' : 's'} to review.<br><br>
-        Keep practicing reading CSV files with <em>pandas</em>, importing <em>matplotlib.pyplot as plt</em>, and plotting multiple lines on the same graph sheet.<br><br>
+        Keep practicing time series data, CSV files, <em>plt.barh()</em>, and grid line styles like dash-dot (<em>'-.'</em>)!<br><br>
         Warm regards,<br>
         <strong>~ Tutor Priyadarshini ✍️📊</strong>
       `;
